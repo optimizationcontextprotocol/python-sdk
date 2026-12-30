@@ -1,0 +1,54 @@
+{
+  "kind": "PackageCaseFile",
+  "name": "unknown-item",
+  "layer": "problem_definition_evaluation",
+  "source": "A bin names an item the input lacks",
+  "request": {
+    "input": {
+      "binCapacity": 10,
+      "items": [
+        {
+          "id": "a",
+          "weight": 6
+        },
+        {
+          "id": "b",
+          "weight": 5
+        },
+        {
+          "id": "c",
+          "weight": 4
+        },
+        {
+          "id": "d",
+          "weight": 3
+        }
+      ]
+    },
+    "objectives": [],
+    "constraints": [],
+    "solution": {
+      "bins": [
+        {
+          "items": [
+            "a",
+            "z"
+          ]
+        }
+      ]
+    }
+  },
+  "expected": {
+    "valid": false,
+    "metrics": [],
+    "constraints": [],
+    "issues": [
+      {
+        "code": "UNKNOWN_REFERENCE",
+        "path": "/solution/bins/0/items/1",
+        "message": "see path",
+        "rule": "known_ids_only"
+      }
+    ]
+  }
+}

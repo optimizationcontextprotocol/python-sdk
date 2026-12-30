@@ -1,0 +1,89 @@
+{
+  "kind": "ConstraintPackage",
+  "id": "all_visits_assigned",
+  "version": "0.1.0",
+  "base": {
+    "id": "routing.vehicles",
+    "version": "^0.3.0"
+  },
+  "unit": "1",
+  "description": "Every visit is on a route. The violation is the number of visits on no route.",
+  "parametersSchema": {
+    "type": "object",
+    "maxProperties": 0
+  },
+  "parameterFields": [],
+  "location": "An unassigned visit, at its item in the input, with amount 1.",
+  "penalty": "The sum of the unassigned visits' unassignedPenalty, in the input's currency.",
+  "penaltyUnit": {
+    "fromInput": "/currency"
+  },
+  "tolerance": {
+    "relative": 0,
+    "absolute": 0
+  },
+  "satisfiedWithin": 0,
+  "input": {
+    "fields": [],
+    "vendorData": [],
+    "requires": [],
+    "requiresWhenSoft": [
+      "/visits/-/unassignedPenalty"
+    ]
+  },
+  "inputFields": [],
+  "issueCodes": [],
+  "metrics": [],
+  "module": {
+    "path": "measure.py",
+    "digest": {
+      "sha256": "2e81b456445f1d230af72cf5b0f1e4c6786abc1b27cf7dc7c0fd4d0564f67136"
+    },
+    "runtime": "python3-stdlib"
+  },
+  "cases": [
+    {
+      "path": "cases/currency-absent.json",
+      "digest": {
+        "sha256": "2aff9f184bd07a7fe5eed5b8433a12cfd7338d56bcc32b970470ae710275adf9"
+      },
+      "layer": "problem_definition_evaluation"
+    },
+    {
+      "path": "cases/no-vehicles.json",
+      "digest": {
+        "sha256": "dc19fbb9066871b23e2f3f83ae4b8d4b14c65a9f83877785de036d48b55b3c1d"
+      },
+      "layer": "problem_definition_evaluation"
+    },
+    {
+      "path": "cases/penalty-missing-when-soft.json",
+      "digest": {
+        "sha256": "5deaa1379acd168768dbb233533efba0fb26cb3b41792c8af7f5706a580ed78b"
+      },
+      "layer": "problem_definition_input"
+    },
+    {
+      "path": "cases/unassigned-penalty-absent.json",
+      "digest": {
+        "sha256": "760df5456df79f4579f6547f93581f28eab8aebb096892702ff2d1157145f96a"
+      },
+      "layer": "problem_definition_evaluation"
+    },
+    {
+      "path": "cases/unassigned-visit-hard.json",
+      "digest": {
+        "sha256": "07d409786faaef090b1d915cfb597e6d6c7a6dedc4c58bc58430555dbbde6af3"
+      },
+      "layer": "problem_definition_evaluation"
+    },
+    {
+      "path": "cases/unassigned-visit-soft.json",
+      "digest": {
+        "sha256": "48786409ba9683e980476cd1d2457612322b957fdd97b628c6b751f2a53d280a"
+      },
+      "layer": "problem_definition_evaluation"
+    }
+  ],
+  "extensions": {}
+}

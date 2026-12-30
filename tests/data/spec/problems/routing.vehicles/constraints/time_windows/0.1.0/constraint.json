@@ -1,0 +1,77 @@
+{
+  "kind": "ConstraintPackage",
+  "id": "time_windows",
+  "version": "0.1.0",
+  "base": {
+    "id": "routing.vehicles",
+    "version": "^0.3.0"
+  },
+  "unit": "s",
+  "description": "Each visit with a time window is served within it: its service starts at or after the window's start and ends at or before the window's end. A visit's amount is how early it starts plus how late it ends; the violation is the sum. Visits without a window are not measured.",
+  "parametersSchema": {
+    "type": "object",
+    "maxProperties": 0
+  },
+  "parameterFields": [],
+  "location": "A stop served outside its visit's window, early or late.",
+  "penalty": null,
+  "satisfiedWithin": 0,
+  "input": {
+    "fields": [
+      {
+        "path": "/visits/-/timeWindow",
+        "schema": {
+          "$ref": "https://optimizationcontextprotocol.io/schemas/draft/core.json#/$defs/TimeWindow"
+        }
+      }
+    ],
+    "vendorData": [],
+    "requires": [],
+    "requiresWhenSoft": []
+  },
+  "inputFields": [
+    {
+      "path": "/visits/-/timeWindow",
+      "description": "When the visit may be served: the whole service, from its start to start plus service time, falls within the half-open window.",
+      "unit": null,
+      "presence": "optional",
+      "requiredBy": [],
+      "requiredWhenSoft": [],
+      "whenAbsent": "The visit may be served at any time.",
+      "whenEmpty": null
+    }
+  ],
+  "issueCodes": [],
+  "metrics": [],
+  "module": {
+    "path": "measure.py",
+    "digest": {
+      "sha256": "a622c0cdb24902ffa938d4c2d84a04d9a72d2516fe1120c1ccd561007194bd6c"
+    },
+    "runtime": "python3-stdlib"
+  },
+  "cases": [
+    {
+      "path": "cases/empty-time-window.json",
+      "digest": {
+        "sha256": "42dfbd436356d4cb5cf7d1c2773907ca1ab8d28862bff33fb6b36effd85ea036"
+      },
+      "layer": "problem_definition_input"
+    },
+    {
+      "path": "cases/time-window-absent.json",
+      "digest": {
+        "sha256": "05ddecfd9bd5d0decd02c820805205add4d3b8315eea88ab90f780bfdc1b53eb"
+      },
+      "layer": "problem_definition_evaluation"
+    },
+    {
+      "path": "cases/visit-outside-window.json",
+      "digest": {
+        "sha256": "b9de6c03f4abb601593b92e1cfe533048e7081ddeb0d45c3dbd600a665750bf9"
+      },
+      "layer": "problem_definition_evaluation"
+    }
+  ],
+  "extensions": {}
+}

@@ -1,0 +1,262 @@
+{
+  "kind": "BasePackage",
+  "id": "com.example/bin-packing",
+  "version": "0.1.0",
+  "title": "One-dimensional bin packing with identical bins",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "binCapacity": {
+        "type": "number",
+        "exclusiveMinimum": 0
+      },
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$"
+            },
+            "weight": {
+              "type": "number",
+              "minimum": 0
+            },
+            "vendorData": {
+              "$ref": "https://optimizationcontextprotocol.io/schemas/draft/core.json#/$defs/VendorData"
+            }
+          },
+          "required": [
+            "id",
+            "weight"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "vendorData": {
+        "$ref": "https://optimizationcontextprotocol.io/schemas/draft/core.json#/$defs/VendorData"
+      }
+    },
+    "required": [
+      "binCapacity",
+      "items"
+    ],
+    "additionalProperties": false
+  },
+  "solutionSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "bins": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "items": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$"
+              }
+            }
+          },
+          "required": [
+            "items"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "bins"
+    ],
+    "additionalProperties": false
+  },
+  "inputFields": [
+    {
+      "path": "/binCapacity",
+      "description": "The most weight one bin holds. Every bin is the same; bins are unlimited in number unless max_bins is selected.",
+      "unit": "kg",
+      "presence": "required",
+      "requiredBy": [],
+      "requiredWhenSoft": [],
+      "whenAbsent": null,
+      "whenEmpty": null
+    },
+    {
+      "path": "/items",
+      "description": "The items to pack.",
+      "unit": null,
+      "presence": "required",
+      "requiredBy": [],
+      "requiredWhenSoft": [],
+      "whenAbsent": null,
+      "whenEmpty": "Nothing to pack: the solution has no bins."
+    },
+    {
+      "path": "/items/-/id",
+      "description": "The item's ID, unique among items.",
+      "unit": null,
+      "presence": "required",
+      "requiredBy": [],
+      "requiredWhenSoft": [],
+      "whenAbsent": null,
+      "whenEmpty": null
+    },
+    {
+      "path": "/items/-/weight",
+      "description": "The weight the item adds to its bin's load.",
+      "unit": "kg",
+      "presence": "required",
+      "requiredBy": [],
+      "requiredWhenSoft": [],
+      "whenAbsent": null,
+      "whenEmpty": null
+    }
+  ],
+  "solutionFields": [
+    {
+      "path": "/bins/-/items",
+      "description": "The IDs of the items packed in the bin. A bin with no items is not used and is not listed; the order of bins and of items carries no meaning.",
+      "unit": null
+    }
+  ],
+  "issueCodes": [],
+  "rules": [
+    {
+      "id": "known_ids_only",
+      "kind": "validity",
+      "fields": [],
+      "description": "Bins name only items in the input."
+    },
+    {
+      "id": "each_item_at_most_once",
+      "kind": "validity",
+      "fields": [],
+      "description": "An item is in at most one bin, once. An item in no bin is unpacked, which the constraint all_items_packed measures."
+    }
+  ],
+  "metrics": [
+    {
+      "id": "bins_used",
+      "unit": "1",
+      "description": "The number of bins in the solution.",
+      "tolerance": {
+        "relative": 0,
+        "absolute": 0
+      }
+    },
+    {
+      "id": "packed_weight",
+      "unit": "kg",
+      "description": "The sum of the weights of the items in some bin."
+    },
+    {
+      "id": "max_bin_load",
+      "unit": "kg",
+      "description": "The largest load of any bin, the sum of its items' weights; 0 when there are no bins."
+    },
+    {
+      "id": "unpacked_items",
+      "unit": "1",
+      "description": "The number of items in no bin.",
+      "tolerance": {
+        "relative": 0,
+        "absolute": 0
+      }
+    }
+  ],
+  "combinedObjectiveForms": [
+    {
+      "form": "weighted_sum",
+      "value": "number",
+      "description": "The sum over selected objectives of weight times value divided by scale, negated for maximize_packed_weight, plus the sum over soft instances of weight times penalty."
+    },
+    {
+      "form": "lexicographic",
+      "value": "ordered_list",
+      "description": "Core's ranked form, for a selection that gives its objectives and soft instances ranks, a lower rank counting first. An objective's value is rounded down to its bucket, floor(value / resolution) times the resolution, a value within Core's numeric tolerance of a bucket edge counting as on that edge; then negated when maximized; its term is its weight times that, divided by its scale. A soft instance's term is its weight times its penalty. The value lists each rank's sum of terms, one item per rank used, the lowest rank first, compared item by item."
+    }
+  ],
+  "openEnums": [],
+  "module": {
+    "path": "base.py",
+    "digest": {
+      "sha256": "8abe20da7d5e7e1fcc04be32d66037738f404843a54768d04a0525260a464373"
+    },
+    "runtime": "python3-stdlib"
+  },
+  "cases": [
+    {
+      "path": "cases/duplicate-item-id.json",
+      "digest": {
+        "sha256": "b784689c9c2d2d312501a3bad937daa1057683200086e7a77d8e0b21f4fdf46b"
+      },
+      "layer": "problem_definition_input"
+    },
+    {
+      "path": "cases/input-breaks-schema.json",
+      "digest": {
+        "sha256": "b98ce86ea5c84e1223dff95bd8d2cdb23037d1bef60813c4d490088c358b3441"
+      },
+      "layer": "problem_definition_input"
+    },
+    {
+      "path": "cases/item-packed-twice.json",
+      "digest": {
+        "sha256": "ec5717b970a5081b82b07be8ac90864b4599622b8735377168da55941d65584a"
+      },
+      "layer": "problem_definition_evaluation"
+    },
+    {
+      "path": "cases/items-unpacked.json",
+      "digest": {
+        "sha256": "83f21bd99b405582d5df9753024553479cf8c851e230259696bd9e1336925070"
+      },
+      "layer": "problem_definition_evaluation"
+    },
+    {
+      "path": "cases/no-items.json",
+      "digest": {
+        "sha256": "a07640cff089fbd254b744658db909b4da35085460460bfd693add336ededaaf"
+      },
+      "layer": "problem_definition_evaluation"
+    },
+    {
+      "path": "cases/two-bins.json",
+      "digest": {
+        "sha256": "8cc7769d3a62a841fc50f569398e298b36abce986faa085adab1942194bab536"
+      },
+      "layer": "problem_definition_evaluation"
+    },
+    {
+      "path": "cases/unknown-item.json",
+      "digest": {
+        "sha256": "c2c6b30cfb903bd21860b923b1d111f7a45b40f470c807b9cc7bc52a62bdd059"
+      },
+      "layer": "problem_definition_evaluation"
+    },
+    {
+      "path": "cases/unsupported-selection.json",
+      "digest": {
+        "sha256": "c48b66213295acaecb2915e987cd18ef18924d49946487df2e847d984fec3c4e"
+      },
+      "layer": "problem_definition_input"
+    },
+    {
+      "path": "cases/valid-input.json",
+      "digest": {
+        "sha256": "b4f8b2e8504609db5ac77ac569084ceab1a7c519db2bf3ec470fd8a6be431609"
+      },
+      "layer": "problem_definition_input"
+    }
+  ],
+  "tolerance": {
+    "relative": 1e-09,
+    "absolute": 1e-06
+  },
+  "extensions": {}
+}

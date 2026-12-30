@@ -1,0 +1,57 @@
+{
+  "kind": "ProblemDefinitionCaseFile",
+  "name": "unsupported-selection",
+  "layer": "problem_definition_input",
+  "source": "A constraint the definition does not have",
+  "package": {
+    "kind": "base",
+    "id": "com.example/bin-packing",
+    "version": "0.1.0"
+  },
+  "request": {
+    "input": {
+      "binCapacity": 10,
+      "items": [
+        {
+          "id": "a",
+          "weight": 6
+        },
+        {
+          "id": "b",
+          "weight": 5
+        },
+        {
+          "id": "c",
+          "weight": 4
+        },
+        {
+          "id": "d",
+          "weight": 3
+        }
+      ]
+    },
+    "objectives": [],
+    "constraints": [
+      {
+        "id": "fragile_items",
+        "instanceId": "fragile_items",
+        "hardness": "hard",
+        "weight": null,
+        "parameters": {}
+      }
+    ]
+  },
+  "expected": {
+    "valid": false,
+    "combinedObjective": null,
+    "metrics": [],
+    "constraints": [],
+    "issues": [
+      {
+        "code": "UNSUPPORTED_SELECTION",
+        "path": "/constraints/0/id",
+        "message": "see path"
+      }
+    ]
+  }
+}

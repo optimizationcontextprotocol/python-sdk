@@ -1,0 +1,90 @@
+{
+  "kind": "ConstraintPackage",
+  "id": "max_consecutive_working_days",
+  "version": "0.1.0",
+  "base": {
+    "id": "scheduling.shifts",
+    "version": "^0.3.0"
+  },
+  "unit": "d",
+  "description": "No employee works more than `days` dates in a row. A date is worked when a shift starts on it; a run continues into history. The violation is the sum over runs that end in the horizon of their length minus `days`, where positive.",
+  "parametersSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "days"
+    ],
+    "properties": {
+      "days": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "employees": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "default": []
+      }
+    }
+  },
+  "parameterFields": [
+    {
+      "name": "days",
+      "unit": "d",
+      "whenAbsent": null,
+      "description": "The most dates in a row an employee works."
+    },
+    {
+      "name": "employees",
+      "unit": null,
+      "whenAbsent": null,
+      "description": "The employees the instance applies to, by ID. Empty: every employee."
+    }
+  ],
+  "location": "A run that is too long: the entry of its last date in the horizon.",
+  "penalty": null,
+  "satisfiedWithin": 0,
+  "input": {
+    "fields": [],
+    "vendorData": [],
+    "requires": [],
+    "requiresWhenSoft": []
+  },
+  "inputFields": [],
+  "issueCodes": [],
+  "metrics": [],
+  "module": {
+    "path": "measure.py",
+    "digest": {
+      "sha256": "89c75db820c6c7878dbc4176b6abc78173e0db3aa506b9ec961d6eab50cb965e"
+    },
+    "runtime": "python3-stdlib"
+  },
+  "cases": [
+    {
+      "path": "cases/history-empty.json",
+      "digest": {
+        "sha256": "90b1e2994c5378f6f8e930e448e80e3a78508b8fab64f0169f98b6d1b4a8e148"
+      },
+      "layer": "problem_definition_evaluation"
+    },
+    {
+      "path": "cases/history-left-out.json",
+      "digest": {
+        "sha256": "875eef6a673d4d432360c3732d6a9c54a2300eac7be12dc75a36f6ffc7c9e4b4"
+      },
+      "layer": "problem_definition_evaluation"
+    },
+    {
+      "path": "cases/run-too-long.json",
+      "digest": {
+        "sha256": "60d56799a63f154227dbb048133e3471b914ce09e971f8ff229d51452c1e7929"
+      },
+      "layer": "problem_definition_evaluation"
+    }
+  ],
+  "extensions": {}
+}

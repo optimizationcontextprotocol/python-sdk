@@ -1,0 +1,98 @@
+{
+  "kind": "ProblemDefinitionLock",
+  "id": "com.example/bin-packing",
+  "version": "0.1.0",
+  "title": "One-dimensional bin packing with identical bins",
+  "assembler": {
+    "id": "io.optimizationcontextprotocol/assembler",
+    "version": "0.2.1",
+    "digest": {
+      "sha256": "c6836bead544af924be2ae8bad78695ac4d81c2daee9d0413189a93b01091c63"
+    }
+  },
+  "base": {
+    "id": "com.example/bin-packing",
+    "version": "0.1.0",
+    "digest": {
+      "sha256": "b096c8abf5cb2036b4f78eda3466d7633d81dd494281ecb911e156c4c64ec7b9"
+    }
+  },
+  "constraints": [
+    {
+      "id": "bin_capacity",
+      "version": "0.1.0",
+      "digest": {
+        "sha256": "303ddbd5ef02c6ba19566bfea20bf69db4d59788c8f6e4f6257afd432076b4ca"
+      }
+    },
+    {
+      "id": "all_items_packed",
+      "version": "0.1.0",
+      "digest": {
+        "sha256": "ee4f94c5b6d91e67371ce4003986542a791b31ec966b7008cbe78774c5f4cf91"
+      }
+    },
+    {
+      "id": "max_bins",
+      "version": "0.1.0",
+      "digest": {
+        "sha256": "ac74f1bcf987c43cc942097e5651d4ac96fab4852e0ec2a5a11083d39aba3958"
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "id": "minimize_bins_used",
+      "version": "0.1.0",
+      "digest": {
+        "sha256": "5a239dc74bc35498f761ae1dad8b4d1d9579cef5ae14541abe4fb590ecf96c9f"
+      }
+    },
+    {
+      "id": "maximize_packed_weight",
+      "version": "0.1.0",
+      "digest": {
+        "sha256": "57e0a90594038a3f55165dc3c52113d03006c3b67209e0b376b3fde546ec4468"
+      }
+    }
+  ],
+  "parts": [],
+  "cases": [
+    {
+      "path": "combinations/every-constraint-hard.json",
+      "digest": {
+        "sha256": "fdbda4a722d8948cd697d2feac750bad5b9fc0c324f2583a0b9faa936804b12b"
+      },
+      "layer": "problem_definition_evaluation"
+    },
+    {
+      "path": "combinations/nothing-to-pack.json",
+      "digest": {
+        "sha256": "2bbb1ed09bf9128bc193c14a2d302870d6a73e02e29d96fecacaef83227f4d7f"
+      },
+      "layer": "problem_definition_evaluation"
+    },
+    {
+      "path": "combinations/ranked.json",
+      "digest": {
+        "sha256": "01349728d5594e577d3be3e105c8e9e86f28b7e3e555d039f314505fd80f4e24"
+      },
+      "layer": "problem_definition_evaluation"
+    },
+    {
+      "path": "combinations/soft-penalties.json",
+      "digest": {
+        "sha256": "ed098f7cde5673b38121e3fed8ce6e9f86594ecfebe5a00d5b8548f50a383e77"
+      },
+      "layer": "problem_definition_evaluation"
+    },
+    {
+      "path": "combinations/too-many-bins.json",
+      "digest": {
+        "sha256": "e804253640ee34027a925f95b9ceb5da8de44ef5b8ea1cc746fee6e22f568ccc"
+      },
+      "layer": "problem_definition_evaluation"
+    }
+  ],
+  "extensions": {}
+}

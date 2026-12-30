@@ -1,0 +1,93 @@
+{
+  "kind": "ProblemDefinitionCaseFile",
+  "name": "bins-counted",
+  "layer": "problem_definition_evaluation",
+  "source": "Two bins: the metric bins_used is 2",
+  "package": {
+    "kind": "objective",
+    "id": "minimize_bins_used",
+    "version": "0.1.0"
+  },
+  "request": {
+    "input": {
+      "binCapacity": 10,
+      "items": [
+        {
+          "id": "a",
+          "weight": 6
+        },
+        {
+          "id": "b",
+          "weight": 5
+        },
+        {
+          "id": "c",
+          "weight": 4
+        },
+        {
+          "id": "d",
+          "weight": 3
+        }
+      ]
+    },
+    "objectives": [
+      {
+        "id": "minimize_bins_used",
+        "weight": 1,
+        "parameters": {
+          "scale": 1
+        }
+      }
+    ],
+    "constraints": [],
+    "solution": {
+      "bins": [
+        {
+          "items": [
+            "a",
+            "c"
+          ]
+        },
+        {
+          "items": [
+            "b",
+            "d"
+          ]
+        }
+      ]
+    }
+  },
+  "expected": {
+    "valid": true,
+    "combinedObjective": 2.0,
+    "metrics": [
+      {
+        "id": "bins_used",
+        "value": 2,
+        "reason": null
+      },
+      {
+        "id": "packed_weight",
+        "value": 18,
+        "reason": null
+      },
+      {
+        "id": "max_bin_load",
+        "value": 10,
+        "reason": null
+      },
+      {
+        "id": "unpacked_items",
+        "value": 0,
+        "reason": null
+      },
+      {
+        "id": "unpacked_penalty",
+        "value": 0,
+        "reason": null
+      }
+    ],
+    "constraints": [],
+    "issues": []
+  }
+}

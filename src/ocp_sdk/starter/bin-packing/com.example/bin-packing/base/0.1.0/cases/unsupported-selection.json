@@ -1,0 +1,51 @@
+{
+  "kind": "PackageCaseFile",
+  "name": "unsupported-selection",
+  "layer": "problem_definition_input",
+  "source": "A constraint the definition does not have",
+  "request": {
+    "input": {
+      "binCapacity": 10,
+      "items": [
+        {
+          "id": "a",
+          "weight": 6
+        },
+        {
+          "id": "b",
+          "weight": 5
+        },
+        {
+          "id": "c",
+          "weight": 4
+        },
+        {
+          "id": "d",
+          "weight": 3
+        }
+      ]
+    },
+    "objectives": [],
+    "constraints": [
+      {
+        "id": "fragile_items",
+        "instanceId": "fragile_items",
+        "hardness": "hard",
+        "weight": null,
+        "parameters": {}
+      }
+    ]
+  },
+  "expected": {
+    "valid": false,
+    "metrics": [],
+    "constraints": [],
+    "issues": [
+      {
+        "code": "UNSUPPORTED_SELECTION",
+        "path": "/constraints/0/id",
+        "message": "see path"
+      }
+    ]
+  }
+}

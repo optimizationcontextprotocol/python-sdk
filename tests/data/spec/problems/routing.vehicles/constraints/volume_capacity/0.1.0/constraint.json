@@ -1,0 +1,99 @@
+{
+  "kind": "ConstraintPackage",
+  "id": "volume_capacity",
+  "version": "0.1.0",
+  "base": {
+    "id": "routing.vehicles",
+    "version": "^0.3.0"
+  },
+  "unit": "m3",
+  "description": "As weight_capacity, for volume.",
+  "parametersSchema": {
+    "type": "object",
+    "maxProperties": 0
+  },
+  "parameterFields": [],
+  "location": "A route over its vehicle's volume capacity, with the excess.",
+  "penalty": null,
+  "satisfiedWithin": 1e-09,
+  "input": {
+    "fields": [
+      {
+        "path": "/vehicles/-/capacity/volume",
+        "schema": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      {
+        "path": "/visits/-/demand/volume",
+        "schema": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    ],
+    "vendorData": [],
+    "requires": [],
+    "requiresWhenSoft": []
+  },
+  "inputFields": [
+    {
+      "path": "/vehicles/-/capacity/volume",
+      "description": "The most volume the vehicle carries on its route.",
+      "unit": "m3",
+      "presence": "optional",
+      "requiredBy": [
+        "volume_capacity"
+      ],
+      "requiredWhenSoft": [],
+      "whenAbsent": "The vehicle's volume is not limited; volume_capacity cannot be selected.",
+      "whenEmpty": null
+    },
+    {
+      "path": "/visits/-/demand/volume",
+      "description": "The volume the visit adds to its vehicle's load.",
+      "unit": "m3",
+      "presence": "optional",
+      "requiredBy": [
+        "volume_capacity"
+      ],
+      "requiredWhenSoft": [],
+      "whenAbsent": "The visit's volume is not known; volume_capacity cannot be selected.",
+      "whenEmpty": null
+    }
+  ],
+  "issueCodes": [],
+  "metrics": [],
+  "module": {
+    "path": "measure.py",
+    "digest": {
+      "sha256": "fd87234f94809658fd8d6bd4bc95309094ddb80638b9244ffd79cd29e5702aa4"
+    },
+    "runtime": "python3-stdlib"
+  },
+  "cases": [
+    {
+      "path": "cases/route-over-volume-capacity.json",
+      "digest": {
+        "sha256": "337ae7e06fc3d93331a150ac1d1931ab5ad4cd6d629a9b79bf76c9aa1598cd77"
+      },
+      "layer": "problem_definition_evaluation"
+    },
+    {
+      "path": "cases/visit-volume-missing-when-selected.json",
+      "digest": {
+        "sha256": "273df4797d0c30affe213180b7fa0f74bdf57f44c3bc15ef3dcd7cce000bec47"
+      },
+      "layer": "problem_definition_input"
+    },
+    {
+      "path": "cases/volume-missing-when-selected.json",
+      "digest": {
+        "sha256": "1014ffce477e8bf85be84f6d0e57297094683363033f7260159051b2675e9d39"
+      },
+      "layer": "problem_definition_input"
+    }
+  ],
+  "extensions": {}
+}

@@ -1,0 +1,172 @@
+{
+  "kind": "ProblemDefinitionCaseFile",
+  "name": "limit-not-a-number",
+  "layer": "problem_definition_input",
+  "source": "Written for the vendor constraint: a weekly limit in vendor data that its key's schema refuses, on a request that selects the constraint, is INVALID_DATA at the key. The same value on a request that does not select it is opaque vendor data (scripts/packages.py checks that).",
+  "package": {
+    "kind": "constraint",
+    "id": "com.example/max_hours_per_week",
+    "version": "0.1.0"
+  },
+  "request": {
+    "input": {
+      "horizon": {
+        "start": "2027-03-01",
+        "end": "2027-03-07"
+      },
+      "shiftTypes": [
+        {
+          "id": "early",
+          "start": "06:00",
+          "end": "14:00"
+        }
+      ],
+      "employees": [
+        {
+          "id": "e1",
+          "vendorData": {
+            "com.example/maxWeeklyHours": "sixteen"
+          }
+        },
+        {
+          "id": "e2"
+        },
+        {
+          "id": "e3",
+          "vendorData": {
+            "com.example/maxWeeklyHours": 38
+          }
+        }
+      ]
+    },
+    "objectives": [],
+    "constraints": [
+      {
+        "id": "com.example/max_hours_per_week",
+        "instanceId": "hours",
+        "hardness": "hard",
+        "weight": null,
+        "parameters": {
+          "hours": 40,
+          "employees": []
+        }
+      }
+    ],
+    "solution": {
+      "schedule": [
+        {
+          "employee": "e1",
+          "days": [
+            {
+              "date": "2027-03-01",
+              "shift": "early"
+            },
+            {
+              "date": "2027-03-02",
+              "shift": "early"
+            },
+            {
+              "date": "2027-03-03",
+              "shift": "early"
+            },
+            {
+              "date": "2027-03-04",
+              "shift": null
+            },
+            {
+              "date": "2027-03-05",
+              "shift": null
+            },
+            {
+              "date": "2027-03-06",
+              "shift": null
+            },
+            {
+              "date": "2027-03-07",
+              "shift": null
+            }
+          ]
+        },
+        {
+          "employee": "e2",
+          "days": [
+            {
+              "date": "2027-03-01",
+              "shift": "early"
+            },
+            {
+              "date": "2027-03-02",
+              "shift": "early"
+            },
+            {
+              "date": "2027-03-03",
+              "shift": "early"
+            },
+            {
+              "date": "2027-03-04",
+              "shift": "early"
+            },
+            {
+              "date": "2027-03-05",
+              "shift": "early"
+            },
+            {
+              "date": "2027-03-06",
+              "shift": null
+            },
+            {
+              "date": "2027-03-07",
+              "shift": null
+            }
+          ]
+        },
+        {
+          "employee": "e3",
+          "days": [
+            {
+              "date": "2027-03-01",
+              "shift": "early"
+            },
+            {
+              "date": "2027-03-02",
+              "shift": "early"
+            },
+            {
+              "date": "2027-03-03",
+              "shift": "early"
+            },
+            {
+              "date": "2027-03-04",
+              "shift": "early"
+            },
+            {
+              "date": "2027-03-05",
+              "shift": "early"
+            },
+            {
+              "date": "2027-03-06",
+              "shift": null
+            },
+            {
+              "date": "2027-03-07",
+              "shift": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "expected": {
+    "valid": false,
+    "combinedObjective": null,
+    "metrics": [],
+    "constraints": [],
+    "issues": [
+      {
+        "code": "INVALID_DATA",
+        "path": "/input/employees/0/vendorData/com.example~1maxWeeklyHours",
+        "message": "must be number"
+      }
+    ]
+  }
+}

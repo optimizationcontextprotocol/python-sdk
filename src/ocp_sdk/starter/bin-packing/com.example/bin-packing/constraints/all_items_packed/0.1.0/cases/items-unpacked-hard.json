@@ -1,0 +1,83 @@
+{
+  "kind": "PackageCaseFile",
+  "name": "items-unpacked-hard",
+  "layer": "problem_definition_evaluation",
+  "source": "b and d unpacked, all_items_packed hard: violated, with no penalty",
+  "request": {
+    "input": {
+      "binCapacity": 10,
+      "currency": "EUR",
+      "items": [
+        {
+          "id": "a",
+          "weight": 6,
+          "unpackedPenalty": 5
+        },
+        {
+          "id": "b",
+          "weight": 5,
+          "unpackedPenalty": 5
+        },
+        {
+          "id": "c",
+          "weight": 4,
+          "unpackedPenalty": 3
+        },
+        {
+          "id": "d",
+          "weight": 3,
+          "unpackedPenalty": 2
+        }
+      ]
+    },
+    "objectives": [],
+    "constraints": [
+      {
+        "id": "all_items_packed",
+        "instanceId": "all_items_packed",
+        "hardness": "hard",
+        "weight": null,
+        "parameters": {}
+      }
+    ],
+    "solution": {
+      "bins": [
+        {
+          "items": [
+            "a",
+            "c"
+          ]
+        }
+      ]
+    }
+  },
+  "expected": {
+    "valid": true,
+    "metrics": [
+      {
+        "id": "unpacked_penalty",
+        "value": 7,
+        "reason": null
+      }
+    ],
+    "constraints": [
+      {
+        "instanceId": "all_items_packed",
+        "violation": 2,
+        "penalty": null,
+        "locations": [
+          {
+            "path": "/input/items/1",
+            "amount": 1
+          },
+          {
+            "path": "/input/items/3",
+            "amount": 1
+          }
+        ],
+        "reason": null
+      }
+    ],
+    "issues": []
+  }
+}

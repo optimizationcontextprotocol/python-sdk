@@ -1,0 +1,137 @@
+{
+  "kind": "ProblemDefinitionCaseFile",
+  "name": "ranked",
+  "layer": "problem_definition_evaluation",
+  "source": "Pack every item first, then use few bins: all_items_packed soft at rank 1, its penalty 5 + 2; minimize_bins_used at rank 2, 1 bin. It applies only to a server that lists lexicographic in its combinedObjectiveForms",
+  "package": {
+    "kind": "lock",
+    "id": "com.example/bin-packing",
+    "version": "0.1.0"
+  },
+  "request": {
+    "input": {
+      "binCapacity": 10,
+      "currency": "EUR",
+      "items": [
+        {
+          "id": "a",
+          "weight": 6,
+          "unpackedPenalty": 5
+        },
+        {
+          "id": "b",
+          "weight": 5,
+          "unpackedPenalty": 5
+        },
+        {
+          "id": "c",
+          "weight": 4,
+          "unpackedPenalty": 3
+        },
+        {
+          "id": "d",
+          "weight": 3,
+          "unpackedPenalty": 2
+        }
+      ]
+    },
+    "objectives": [
+      {
+        "id": "minimize_bins_used",
+        "weight": 1,
+        "parameters": {
+          "scale": 1
+        },
+        "rank": 2,
+        "resolution": 1
+      }
+    ],
+    "constraints": [
+      {
+        "id": "all_items_packed",
+        "instanceId": "all_items_packed",
+        "hardness": "soft",
+        "weight": 1,
+        "parameters": {},
+        "rank": 1
+      },
+      {
+        "id": "bin_capacity",
+        "instanceId": "bin_capacity",
+        "hardness": "hard",
+        "weight": null,
+        "parameters": {}
+      }
+    ],
+    "solution": {
+      "bins": [
+        {
+          "items": [
+            "a",
+            "c"
+          ]
+        }
+      ]
+    }
+  },
+  "expected": {
+    "valid": true,
+    "combinedObjective": [
+      7,
+      1
+    ],
+    "metrics": [
+      {
+        "id": "bins_used",
+        "value": 1,
+        "reason": null
+      },
+      {
+        "id": "packed_weight",
+        "value": 10,
+        "reason": null
+      },
+      {
+        "id": "max_bin_load",
+        "value": 10,
+        "reason": null
+      },
+      {
+        "id": "unpacked_items",
+        "value": 2,
+        "reason": null
+      },
+      {
+        "id": "unpacked_penalty",
+        "value": 7,
+        "reason": null
+      }
+    ],
+    "constraints": [
+      {
+        "instanceId": "all_items_packed",
+        "violation": 2,
+        "penalty": 7,
+        "locations": [
+          {
+            "path": "/input/items/1",
+            "amount": 1
+          },
+          {
+            "path": "/input/items/3",
+            "amount": 1
+          }
+        ],
+        "reason": null
+      },
+      {
+        "instanceId": "bin_capacity",
+        "violation": 0,
+        "penalty": null,
+        "locations": [],
+        "reason": null
+      }
+    ],
+    "issues": []
+  }
+}

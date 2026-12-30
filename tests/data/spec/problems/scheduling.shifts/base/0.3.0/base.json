@@ -1,0 +1,480 @@
+{
+  "kind": "BasePackage",
+  "id": "scheduling.shifts",
+  "version": "0.3.0",
+  "title": "Shift scheduling: a shift or a day off for each employee on each date",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "horizon",
+      "shiftTypes",
+      "employees"
+    ],
+    "properties": {
+      "horizon": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "start",
+          "end"
+        ],
+        "properties": {
+          "start": {
+            "type": "string",
+            "format": "date"
+          },
+          "end": {
+            "type": "string",
+            "format": "date"
+          },
+          "vendorData": {
+            "$ref": "https://optimizationcontextprotocol.io/schemas/draft/core.json#/$defs/VendorData"
+          }
+        }
+      },
+      "shiftTypes": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "start",
+            "end"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "start": {
+              "type": "string",
+              "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+            },
+            "end": {
+              "type": "string",
+              "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+            },
+            "vendorData": {
+              "$ref": "https://optimizationcontextprotocol.io/schemas/draft/core.json#/$defs/VendorData"
+            }
+          }
+        }
+      },
+      "employees": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "vendorData": {
+              "$ref": "https://optimizationcontextprotocol.io/schemas/draft/core.json#/$defs/VendorData"
+            }
+          }
+        }
+      },
+      "fixed": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "employee",
+            "date",
+            "shift"
+          ],
+          "properties": {
+            "employee": {
+              "type": "string",
+              "minLength": 1
+            },
+            "date": {
+              "type": "string",
+              "format": "date"
+            },
+            "shift": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            },
+            "vendorData": {
+              "$ref": "https://optimizationcontextprotocol.io/schemas/draft/core.json#/$defs/VendorData"
+            }
+          },
+          "description": "A shift or day off decided in advance."
+        }
+      },
+      "history": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "employee",
+            "date",
+            "shift"
+          ],
+          "properties": {
+            "employee": {
+              "type": "string",
+              "minLength": 1
+            },
+            "date": {
+              "type": "string",
+              "format": "date"
+            },
+            "shift": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            },
+            "vendorData": {
+              "$ref": "https://optimizationcontextprotocol.io/schemas/draft/core.json#/$defs/VendorData"
+            }
+          },
+          "description": "A shift or day off before the horizon."
+        }
+      },
+      "vendorData": {
+        "$ref": "https://optimizationcontextprotocol.io/schemas/draft/core.json#/$defs/VendorData"
+      }
+    }
+  },
+  "solutionSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "description": "For each employee, the shift type or day off on each date of the horizon.",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "schedule"
+    ],
+    "properties": {
+      "schedule": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "employee",
+            "days"
+          ],
+          "properties": {
+            "employee": {
+              "type": "string",
+              "minLength": 1
+            },
+            "days": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "date",
+                  "shift"
+                ],
+                "properties": {
+                  "date": {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "shift": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "inputFields": [
+    {
+      "path": "/horizon",
+      "description": "The planning dates, from start to end, both included. Dates and times are local, without a time zone: every date has 24 hours.",
+      "unit": null,
+      "presence": "required",
+      "requiredBy": [],
+      "requiredWhenSoft": [],
+      "whenAbsent": null,
+      "whenEmpty": null
+    },
+    {
+      "path": "/shiftTypes",
+      "description": "The kinds of shift an employee can work. At least one.",
+      "unit": null,
+      "presence": "required",
+      "requiredBy": [],
+      "requiredWhenSoft": [],
+      "whenAbsent": null,
+      "whenEmpty": null
+    },
+    {
+      "path": "/shiftTypes/-/start",
+      "description": "Clock time the shift starts, HH:MM, on the date it is held.",
+      "unit": null,
+      "presence": "required",
+      "requiredBy": [],
+      "requiredWhenSoft": [],
+      "whenAbsent": null,
+      "whenEmpty": null
+    },
+    {
+      "path": "/shiftTypes/-/end",
+      "description": "Clock time the shift ends, HH:MM. At or before the start time, the shift ends the next day, so equal times make a 24-hour shift.",
+      "unit": null,
+      "presence": "required",
+      "requiredBy": [],
+      "requiredWhenSoft": [],
+      "whenAbsent": null,
+      "whenEmpty": null
+    },
+    {
+      "path": "/employees",
+      "description": "The people to schedule. At least one.",
+      "unit": null,
+      "presence": "required",
+      "requiredBy": [],
+      "requiredWhenSoft": [],
+      "whenAbsent": null,
+      "whenEmpty": null
+    },
+    {
+      "path": "/fixed",
+      "description": "Entries decided in advance: the employee holds this shift type, or a day off (shift null), on this date.",
+      "unit": null,
+      "presence": "optional",
+      "requiredBy": [],
+      "requiredWhenSoft": [],
+      "whenAbsent": "Nothing is fixed.",
+      "whenEmpty": "Nothing is fixed."
+    },
+    {
+      "path": "/history",
+      "description": "Shifts worked before the horizon, for rest, overlap and consecutive days across its start. An entry with shift null is a day off.",
+      "unit": null,
+      "presence": "optional",
+      "requiredBy": [],
+      "requiredWhenSoft": [],
+      "whenAbsent": "No shifts before the horizon: every earlier date is a day off.",
+      "whenEmpty": "No shifts before the horizon: every earlier date is a day off."
+    }
+  ],
+  "solutionFields": [
+    {
+      "path": "/schedule/-/employee",
+      "description": "The employee the row is for.",
+      "unit": null
+    },
+    {
+      "path": "/schedule/-/days/-/date",
+      "description": "A date of the horizon.",
+      "unit": null
+    },
+    {
+      "path": "/schedule/-/days/-/shift",
+      "description": "The shift type the employee works on the date, or null for a day off.",
+      "unit": null
+    }
+  ],
+  "issueCodes": [
+    {
+      "code": "DUPLICATE_ENTRY",
+      "description": "A second fixed or history entry for the same employee and date."
+    },
+    {
+      "code": "DATE_OUT_OF_RANGE",
+      "description": "The horizon ends before it starts; a coverage, request or fixed date is outside the horizon; or a history date is not before it."
+    }
+  ],
+  "rules": [
+    {
+      "id": "each_employee_each_date_once",
+      "kind": "validity",
+      "fields": [
+        "/employees",
+        "/horizon"
+      ],
+      "description": "The schedule has one row per employee, and each row lists every date of the horizon once, in order, with a shift type or null for a day off."
+    },
+    {
+      "id": "known_ids_only",
+      "kind": "validity",
+      "fields": [
+        "/employees",
+        "/shiftTypes"
+      ],
+      "description": "The schedule names only employees and shift types in the input."
+    },
+    {
+      "id": "no_overlapping_shifts",
+      "kind": "validity",
+      "fields": [
+        "/shiftTypes",
+        "/history"
+      ],
+      "description": "An employee's shifts, history included, do not overlap in time: each starts at or after the end of the one before."
+    },
+    {
+      "id": "fixed_assignments_held",
+      "kind": "input_data",
+      "fields": [
+        "/fixed"
+      ],
+      "description": "Each fixed entry is in the schedule as given: that shift type, or a day off."
+    }
+  ],
+  "metrics": [],
+  "combinedObjectiveForms": [
+    {
+      "form": "weighted_sum",
+      "value": "number",
+      "tolerance": {
+        "relative": 1e-09,
+        "absolute": 1e-09
+      },
+      "description": "Each selected objective's weight times its metric divided by its scale, plus each soft instance's weight times its penalty."
+    },
+    {
+      "form": "lexicographic",
+      "value": "ordered_list",
+      "description": "Core's ranked form, for a selection that gives its objectives and soft instances ranks, a lower rank counting first. An objective's value is rounded down to its bucket, floor(value / resolution) times the resolution, a value within Core's numeric tolerance of a bucket edge counting as on that edge; then negated when maximized; its term is its weight times that, divided by its scale. A soft instance's term is its weight times its penalty. The value lists each rank's sum of terms, one item per rank used, the lowest rank first, compared item by item.",
+      "tolerance": {
+        "relative": 1e-09,
+        "absolute": 1e-09
+      }
+    }
+  ],
+  "openEnums": [],
+  "module": {
+    "path": "base.py",
+    "digest": {
+      "sha256": "3d04db7ccf675cc56920fd655f34eefa2f27b28f7309c56a298ca2f73ab99c1c"
+    },
+    "runtime": "python3-stdlib"
+  },
+  "cases": [
+    {
+      "path": "cases/constraint-not-offered.json",
+      "digest": {
+        "sha256": "dfddd24931113d8500eeed265ae5376a9accd3dc5bc35fa9e9dda4c02420ab4b"
+      },
+      "layer": "problem_definition_input"
+    },
+    {
+      "path": "cases/date-listed-twice.json",
+      "digest": {
+        "sha256": "d21a3273d2b0c97fda6e793b8b1a4d0458230680f7e34f7eca9c5155274e7458"
+      },
+      "layer": "problem_definition_evaluation"
+    },
+    {
+      "path": "cases/early-after-night.json",
+      "digest": {
+        "sha256": "0d28815c0e333b5d6aa51f90d6c54068234112c64d9dc916c7050944805a242a"
+      },
+      "layer": "problem_definition_evaluation"
+    },
+    {
+      "path": "cases/employee-id-twice.json",
+      "digest": {
+        "sha256": "d21ddf22bfe255caee64f139d7cafbf00cd6123596ffe806159ed029f576db9e"
+      },
+      "layer": "problem_definition_input"
+    },
+    {
+      "path": "cases/fixed-date-outside-horizon.json",
+      "digest": {
+        "sha256": "4c3fb6e43afccfbf6e74c64a14c6c23f138ced8ac3f64d6e2d90012d027dd9ea"
+      },
+      "layer": "problem_definition_input"
+    },
+    {
+      "path": "cases/fixed-empty.json",
+      "digest": {
+        "sha256": "87681461f5e3d32cbd944406929c71d9625e0060eea7144240e1447e6c0c3bd7"
+      },
+      "layer": "problem_definition_evaluation"
+    },
+    {
+      "path": "cases/fixed-left-out.json",
+      "digest": {
+        "sha256": "402dc3846b8d8ca40a8b688804fd02ca19a07a501307a9562bf7c9ce29be998d"
+      },
+      "layer": "problem_definition_evaluation"
+    },
+    {
+      "path": "cases/fixed-shift-not-held.json",
+      "digest": {
+        "sha256": "656e299be73242e4de0a32febdcdd5dad8326e13ab60b203335a3a1b0f35a891"
+      },
+      "layer": "problem_definition_evaluation"
+    },
+    {
+      "path": "cases/history-entry-twice.json",
+      "digest": {
+        "sha256": "541b8deb1c497eacb95c082493204a3336f66bb5bded52ed37e716efd2f62396"
+      },
+      "layer": "problem_definition_input"
+    },
+    {
+      "path": "cases/horizon-missing.json",
+      "digest": {
+        "sha256": "d9b497227bc422712e0e0586cb7f4acff32a266c1a68c7c056315c679858cfdb"
+      },
+      "layer": "problem_definition_input"
+    },
+    {
+      "path": "cases/input-valid.json",
+      "digest": {
+        "sha256": "b455978a2435978970f7cc8734ab0cb88c05b5a806d6e7c56a2a79121b292c64"
+      },
+      "layer": "problem_definition_input"
+    },
+    {
+      "path": "cases/unknown-shift-type.json",
+      "digest": {
+        "sha256": "6b6204dd4b52d3119fdb664f1a1c6523668699a20d9411d7718e0cbc11f34a40"
+      },
+      "layer": "problem_definition_evaluation"
+    },
+    {
+      "path": "cases/vendor-data-ignored.json",
+      "digest": {
+        "sha256": "e4402edcb2aac1904428b00d09b5be151c82fbb75fdeeca288346275885dbf40"
+      },
+      "layer": "problem_definition_evaluation"
+    },
+    {
+      "path": "cases/week-feasible.json",
+      "digest": {
+        "sha256": "728eda8125a8cd41180b7942f8938e56723aabccfe7a987b7397a6c626fce3e1"
+      },
+      "layer": "problem_definition_evaluation"
+    }
+  ],
+  "tolerance": {
+    "relative": 0,
+    "absolute": 0
+  },
+  "extensions": {}
+}

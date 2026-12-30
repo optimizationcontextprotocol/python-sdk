@@ -1,0 +1,129 @@
+{
+  "kind": "ObjectivePackage",
+  "id": "minimize_labor_cost",
+  "version": "0.1.0",
+  "base": {
+    "id": "scheduling.shifts",
+    "version": "^0.3.0"
+  },
+  "metric": "labor_cost",
+  "direction": "minimize",
+  "parametersSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [],
+    "properties": {
+      "scale": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "default": 1
+      }
+    }
+  },
+  "parameterFields": [
+    {
+      "name": "scale",
+      "unit": {
+        "fromInput": "/currency"
+      },
+      "whenAbsent": null,
+      "description": "What the combined objective divides the value by, so that objectives in different units can be weighed; a typical value, such as the metric on a plan you have, is a good choice."
+    }
+  ],
+  "input": {
+    "fields": [
+      {
+        "path": "/currency",
+        "schema": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        }
+      },
+      {
+        "path": "/employees/-/hourlyCost",
+        "schema": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    ],
+    "vendorData": [],
+    "requires": [],
+    "requiresWhenSoft": []
+  },
+  "inputFields": [
+    {
+      "path": "/currency",
+      "description": "The ISO 4217 code of the money unit of hourly costs.",
+      "unit": null,
+      "presence": "optional",
+      "requiredBy": [],
+      "requiredWhenSoft": [],
+      "whenAbsent": "An arbitrary money unit, the same throughout the input.",
+      "whenEmpty": null
+    },
+    {
+      "path": "/employees/-/hourlyCost",
+      "description": "What one hour of the employee's work costs.",
+      "unit": {
+        "currency": {
+          "fromInput": "/currency"
+        },
+        "per": "h"
+      },
+      "presence": "optional",
+      "requiredBy": [
+        "minimize_labor_cost"
+      ],
+      "requiredWhenSoft": [],
+      "whenAbsent": "Unknown: labor_cost is null.",
+      "whenEmpty": null
+    }
+  ],
+  "issueCodes": [],
+  "metrics": [
+    {
+      "id": "labor_cost",
+      "unit": {
+        "fromInput": "/currency"
+      },
+      "tolerance": {
+        "relative": 1e-09,
+        "absolute": 1e-09
+      },
+      "description": "The sum over the shifts in the schedule of the shift's length in hours times its employee's hourly cost. Null, with a reason, when an employee has no hourly cost."
+    }
+  ],
+  "module": {
+    "path": "measure.py",
+    "digest": {
+      "sha256": "0c6f8ce300f3d5cb4817d5d252b22353d0a4d84d7a7e80140e1326177027fe7a"
+    },
+    "runtime": "python3-stdlib"
+  },
+  "cases": [
+    {
+      "path": "cases/currency-left-out.json",
+      "digest": {
+        "sha256": "d157c2355e7b98f1cc1a0c004b6c9cd7c092e0efe7dcabfd1a455e748f1d138f"
+      },
+      "layer": "problem_definition_evaluation"
+    },
+    {
+      "path": "cases/hourly-costs-left-out-minimize-labor-cost.json",
+      "digest": {
+        "sha256": "3d6509de2b78becf515b0805fb1f4a4ba33456fb66dc9b0e364a9a49ec8a25d6"
+      },
+      "layer": "problem_definition_evaluation"
+    },
+    {
+      "path": "cases/labor-cost-without-hourly-cost.json",
+      "digest": {
+        "sha256": "1a01b923662416dbea64d7f2b49a52d43c183b83328a2490f0a7347884dc4d5b"
+      },
+      "layer": "problem_definition_input"
+    }
+  ],
+  "extensions": {}
+}

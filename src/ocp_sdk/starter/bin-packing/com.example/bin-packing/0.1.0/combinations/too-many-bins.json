@@ -1,0 +1,127 @@
+{
+  "kind": "ProblemDefinitionCaseFile",
+  "name": "too-many-bins",
+  "layer": "problem_definition_evaluation",
+  "source": "Three bins with max_bins limit 2; both objectives with scales: 3/2 - 18/18",
+  "request": {
+    "input": {
+      "binCapacity": 10,
+      "currency": "EUR",
+      "items": [
+        {
+          "id": "a",
+          "weight": 6,
+          "unpackedPenalty": 5
+        },
+        {
+          "id": "b",
+          "weight": 5,
+          "unpackedPenalty": 5
+        },
+        {
+          "id": "c",
+          "weight": 4,
+          "unpackedPenalty": 3
+        },
+        {
+          "id": "d",
+          "weight": 3,
+          "unpackedPenalty": 2
+        }
+      ]
+    },
+    "objectives": [
+      {
+        "id": "minimize_bins_used",
+        "weight": 1,
+        "parameters": {
+          "scale": 2
+        }
+      },
+      {
+        "id": "maximize_packed_weight",
+        "weight": 1,
+        "parameters": {
+          "scale": 18
+        }
+      }
+    ],
+    "constraints": [
+      {
+        "id": "max_bins",
+        "instanceId": "max_bins",
+        "hardness": "hard",
+        "weight": null,
+        "parameters": {
+          "limit": 2
+        }
+      }
+    ],
+    "solution": {
+      "bins": [
+        {
+          "items": [
+            "a"
+          ]
+        },
+        {
+          "items": [
+            "b"
+          ]
+        },
+        {
+          "items": [
+            "c",
+            "d"
+          ]
+        }
+      ]
+    }
+  },
+  "expected": {
+    "valid": true,
+    "combinedObjective": 0.5,
+    "metrics": [
+      {
+        "id": "bins_used",
+        "value": 3,
+        "reason": null
+      },
+      {
+        "id": "packed_weight",
+        "value": 18,
+        "reason": null
+      },
+      {
+        "id": "max_bin_load",
+        "value": 7,
+        "reason": null
+      },
+      {
+        "id": "unpacked_items",
+        "value": 0,
+        "reason": null
+      },
+      {
+        "id": "unpacked_penalty",
+        "value": 0,
+        "reason": null
+      }
+    ],
+    "constraints": [
+      {
+        "instanceId": "max_bins",
+        "violation": 1,
+        "penalty": null,
+        "locations": [
+          {
+            "path": "/solution/bins",
+            "amount": 1
+          }
+        ],
+        "reason": null
+      }
+    ],
+    "issues": []
+  }
+}

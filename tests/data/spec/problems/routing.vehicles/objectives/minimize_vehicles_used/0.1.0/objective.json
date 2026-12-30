@@ -1,0 +1,56 @@
+{
+  "kind": "ObjectivePackage",
+  "id": "minimize_vehicles_used",
+  "version": "0.1.0",
+  "base": {
+    "id": "routing.vehicles",
+    "version": "^0.3.0"
+  },
+  "metric": "vehicles_used",
+  "direction": "minimize",
+  "parametersSchema": {
+    "type": "object",
+    "properties": {
+      "scale": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "default": 1
+      }
+    },
+    "additionalProperties": false
+  },
+  "parameterFields": [
+    {
+      "name": "scale",
+      "unit": "1",
+      "whenAbsent": null,
+      "description": "What the combined objective divides the number of vehicles used by. Recommended when several objectives are selected: the value of a plan the client already has."
+    }
+  ],
+  "input": {
+    "fields": [],
+    "vendorData": [],
+    "requires": [],
+    "requiresWhenSoft": []
+  },
+  "inputFields": [],
+  "issueCodes": [],
+  "metrics": [],
+  "module": {
+    "path": "measure.py",
+    "digest": {
+      "sha256": "9ce8dc80c709cd23092c5b9455eb3d3fe8adba44ce0ce1943c6017589731e309"
+    },
+    "runtime": "python3-stdlib"
+  },
+  "cases": [
+    {
+      "path": "cases/objectives-with-scales-minimize-vehicles-used.json",
+      "digest": {
+        "sha256": "cd498431968bd008f8bebcc50f87100364c844ef2c933313e35e243fa79e956a"
+      },
+      "layer": "problem_definition_evaluation"
+    }
+  ],
+  "extensions": {}
+}

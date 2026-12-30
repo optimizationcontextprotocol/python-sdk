@@ -1,0 +1,85 @@
+{
+  "kind": "ConstraintPackage",
+  "id": "shifts",
+  "version": "0.1.0",
+  "base": {
+    "id": "routing.vehicles",
+    "version": "^0.3.0"
+  },
+  "unit": "s",
+  "description": "Each route of a vehicle with a shift leaves at or after the shift's start and returns at or before its end. The violation is the sum of how early routes leave and how late they return.",
+  "parametersSchema": {
+    "type": "object",
+    "maxProperties": 0
+  },
+  "parameterFields": [],
+  "location": "A route that leaves before its vehicle's shift starts, or returns after it ends. Both are the route, so `detail.shiftBound` says which.",
+  "locationDetailSchema": {
+    "type": "object",
+    "properties": {
+      "shiftBound": {
+        "enum": [
+          "start",
+          "end"
+        ]
+      }
+    },
+    "required": [
+      "shiftBound"
+    ],
+    "additionalProperties": false
+  },
+  "penalty": null,
+  "satisfiedWithin": 0,
+  "input": {
+    "fields": [
+      {
+        "path": "/vehicles/-/shift",
+        "schema": {
+          "$ref": "https://optimizationcontextprotocol.io/schemas/draft/core.json#/$defs/TimeWindow"
+        }
+      }
+    ],
+    "vendorData": [],
+    "requires": [],
+    "requiresWhenSoft": []
+  },
+  "inputFields": [
+    {
+      "path": "/vehicles/-/shift",
+      "description": "When the vehicle may work: it leaves the depot at or after `start` and is back by `end`.",
+      "unit": null,
+      "presence": "optional",
+      "requiredBy": [],
+      "requiredWhenSoft": [],
+      "whenAbsent": "The vehicle may work at any time.",
+      "whenEmpty": null
+    }
+  ],
+  "issueCodes": [],
+  "metrics": [],
+  "module": {
+    "path": "measure.py",
+    "digest": {
+      "sha256": "0bb6326bdf5e766e433ca21000e24e05cbe601295d6b548d6301c8f517e2ba71"
+    },
+    "runtime": "python3-stdlib"
+  },
+  "cases": [
+    {
+      "path": "cases/route-outside-shift.json",
+      "digest": {
+        "sha256": "c39118b1c72c25bbb13b3d19618787d7545875c4b528c983df9f74def7cdd0c4"
+      },
+      "layer": "problem_definition_evaluation"
+    },
+    {
+      "path": "cases/shift-absent.json",
+      "digest": {
+        "sha256": "a40e2d4715b9f59ed78a2945b870adfe661263a5e0d771d8ea7f1483bd48d4ee"
+      },
+      "layer": "problem_definition_evaluation"
+    }
+  ],
+  "extensions": {}
+}

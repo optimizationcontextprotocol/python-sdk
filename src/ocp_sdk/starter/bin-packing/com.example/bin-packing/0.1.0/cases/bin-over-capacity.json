@@ -1,0 +1,106 @@
+{
+  "kind": "ProblemDefinitionCaseFile",
+  "name": "bin-over-capacity",
+  "layer": "problem_definition_evaluation",
+  "source": "Bin 0 holds 11 kg of a 10 kg capacity; bin_capacity soft at weight 2, its penalty the excess",
+  "package": {
+    "kind": "constraint",
+    "id": "bin_capacity",
+    "version": "0.1.0"
+  },
+  "request": {
+    "input": {
+      "binCapacity": 10,
+      "items": [
+        {
+          "id": "a",
+          "weight": 6
+        },
+        {
+          "id": "b",
+          "weight": 5
+        },
+        {
+          "id": "c",
+          "weight": 4
+        },
+        {
+          "id": "d",
+          "weight": 3
+        }
+      ]
+    },
+    "objectives": [],
+    "constraints": [
+      {
+        "id": "bin_capacity",
+        "instanceId": "bin_capacity",
+        "hardness": "soft",
+        "weight": 2,
+        "parameters": {}
+      }
+    ],
+    "solution": {
+      "bins": [
+        {
+          "items": [
+            "a",
+            "b"
+          ]
+        },
+        {
+          "items": [
+            "c",
+            "d"
+          ]
+        }
+      ]
+    }
+  },
+  "expected": {
+    "valid": true,
+    "combinedObjective": 2.0,
+    "metrics": [
+      {
+        "id": "bins_used",
+        "value": 2,
+        "reason": null
+      },
+      {
+        "id": "packed_weight",
+        "value": 18,
+        "reason": null
+      },
+      {
+        "id": "max_bin_load",
+        "value": 11,
+        "reason": null
+      },
+      {
+        "id": "unpacked_items",
+        "value": 0,
+        "reason": null
+      },
+      {
+        "id": "unpacked_penalty",
+        "value": 0,
+        "reason": null
+      }
+    ],
+    "constraints": [
+      {
+        "instanceId": "bin_capacity",
+        "violation": 1,
+        "penalty": 1,
+        "locations": [
+          {
+            "path": "/solution/bins/0",
+            "amount": 1
+          }
+        ],
+        "reason": null
+      }
+    ],
+    "issues": []
+  }
+}

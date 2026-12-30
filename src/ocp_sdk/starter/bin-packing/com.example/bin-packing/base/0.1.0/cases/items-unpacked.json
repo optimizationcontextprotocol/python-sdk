@@ -1,0 +1,68 @@
+{
+  "kind": "PackageCaseFile",
+  "name": "items-unpacked",
+  "layer": "problem_definition_evaluation",
+  "source": "One bin holds a and c; b and d are in no bin",
+  "request": {
+    "input": {
+      "binCapacity": 10,
+      "items": [
+        {
+          "id": "a",
+          "weight": 6
+        },
+        {
+          "id": "b",
+          "weight": 5
+        },
+        {
+          "id": "c",
+          "weight": 4
+        },
+        {
+          "id": "d",
+          "weight": 3
+        }
+      ]
+    },
+    "objectives": [],
+    "constraints": [],
+    "solution": {
+      "bins": [
+        {
+          "items": [
+            "a",
+            "c"
+          ]
+        }
+      ]
+    }
+  },
+  "expected": {
+    "valid": true,
+    "metrics": [
+      {
+        "id": "bins_used",
+        "value": 1,
+        "reason": null
+      },
+      {
+        "id": "packed_weight",
+        "value": 10,
+        "reason": null
+      },
+      {
+        "id": "max_bin_load",
+        "value": 10,
+        "reason": null
+      },
+      {
+        "id": "unpacked_items",
+        "value": 2,
+        "reason": null
+      }
+    ],
+    "constraints": [],
+    "issues": []
+  }
+}

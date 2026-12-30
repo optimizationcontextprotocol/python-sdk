@@ -1,0 +1,74 @@
+{
+  "kind": "PackageCaseFile",
+  "name": "bin-over-capacity",
+  "layer": "problem_definition_evaluation",
+  "source": "Bin 0 holds 11 kg of a 10 kg capacity; bin_capacity soft at weight 2, its penalty the excess",
+  "request": {
+    "input": {
+      "binCapacity": 10,
+      "items": [
+        {
+          "id": "a",
+          "weight": 6
+        },
+        {
+          "id": "b",
+          "weight": 5
+        },
+        {
+          "id": "c",
+          "weight": 4
+        },
+        {
+          "id": "d",
+          "weight": 3
+        }
+      ]
+    },
+    "objectives": [],
+    "constraints": [
+      {
+        "id": "bin_capacity",
+        "instanceId": "bin_capacity",
+        "hardness": "soft",
+        "weight": 2,
+        "parameters": {}
+      }
+    ],
+    "solution": {
+      "bins": [
+        {
+          "items": [
+            "a",
+            "b"
+          ]
+        },
+        {
+          "items": [
+            "c",
+            "d"
+          ]
+        }
+      ]
+    }
+  },
+  "expected": {
+    "valid": true,
+    "metrics": [],
+    "constraints": [
+      {
+        "instanceId": "bin_capacity",
+        "violation": 1,
+        "penalty": 1,
+        "locations": [
+          {
+            "path": "/solution/bins/0",
+            "amount": 1
+          }
+        ],
+        "reason": null
+      }
+    ],
+    "issues": []
+  }
+}

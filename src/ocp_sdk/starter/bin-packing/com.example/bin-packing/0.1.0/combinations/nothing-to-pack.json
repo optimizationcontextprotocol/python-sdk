@@ -1,0 +1,105 @@
+{
+  "kind": "ProblemDefinitionCaseFile",
+  "name": "nothing-to-pack",
+  "layer": "problem_definition_evaluation",
+  "source": "Nothing to pack: no bins, every constraint kept",
+  "request": {
+    "input": {
+      "binCapacity": 10,
+      "currency": "EUR",
+      "items": []
+    },
+    "objectives": [
+      {
+        "id": "minimize_bins_used",
+        "weight": 1,
+        "parameters": {
+          "scale": 1
+        }
+      }
+    ],
+    "constraints": [
+      {
+        "id": "bin_capacity",
+        "instanceId": "bin_capacity",
+        "hardness": "hard",
+        "weight": null,
+        "parameters": {}
+      },
+      {
+        "id": "all_items_packed",
+        "instanceId": "all_items_packed",
+        "hardness": "hard",
+        "weight": null,
+        "parameters": {}
+      },
+      {
+        "id": "max_bins",
+        "instanceId": "max_bins",
+        "hardness": "hard",
+        "weight": null,
+        "parameters": {
+          "limit": 2
+        }
+      }
+    ],
+    "solution": {
+      "bins": []
+    }
+  },
+  "expected": {
+    "valid": true,
+    "combinedObjective": 0,
+    "metrics": [
+      {
+        "id": "bins_used",
+        "value": 0,
+        "reason": null
+      },
+      {
+        "id": "packed_weight",
+        "value": 0,
+        "reason": null
+      },
+      {
+        "id": "max_bin_load",
+        "value": 0,
+        "reason": null
+      },
+      {
+        "id": "unpacked_items",
+        "value": 0,
+        "reason": null
+      },
+      {
+        "id": "unpacked_penalty",
+        "value": 0,
+        "reason": null
+      }
+    ],
+    "constraints": [
+      {
+        "instanceId": "bin_capacity",
+        "violation": 0,
+        "penalty": null,
+        "locations": [],
+        "reason": null
+      },
+      {
+        "instanceId": "all_items_packed",
+        "violation": 0,
+        "penalty": null,
+        "locations": [],
+        "reason": null
+      },
+      {
+        "instanceId": "max_bins",
+        "violation": 0,
+        "penalty": null,
+        "locations": [],
+        "reason": null
+      }
+    ],
+    "issues": []
+  }
+}

@@ -1,0 +1,168 @@
+/* The definition viewer's styles. Every rule is inside .ocp-viewer; a page sets the --v- colours and fonts to its own. */
+.ocp-viewer {
+  --v-bg: light-dark(#fff, #0c1a1c); --v-ink: light-dark(#14201f, #e7efee); --v-soft: light-dark(#4c5f5e, #a3b8b6);
+  --v-line: light-dark(#cfdcda, #2a4245); --v-wash: light-dark(#eaf4f3, #12282b); --v-link: light-dark(#07636b, #7fd4d6);
+  --v-hot: light-dark(#d81f38, #ff5a6e); --v-base: light-dark(#0b5a60, #0a3b40); --v-on-base: #fff;
+  --v-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  background: var(--v-bg); color: var(--v-ink); line-height: 1.6; overflow-wrap: anywhere;
+}
+.ocp-viewer:lang(ko) { word-break: keep-all; }
+.ocp-viewer * { box-sizing: border-box; min-width: 0; }
+.ocp-viewer [hidden] { display: none !important; }
+.ocp-viewer a { color: var(--v-link); }
+.ocp-viewer :focus-visible { outline: 3px solid #2f9fd0; outline-offset: 2px; }
+.ocp-viewer [tabindex="-1"]:focus { outline: 0; }
+.ocp-viewer code, .ocp-viewer pre { font-family: var(--v-mono); font-size: .9em; }
+.ocp-viewer pre { overflow: auto; max-height: 420px; background: var(--v-wash); padding: 12px; }
+.ocp-viewer p { margin: 8px 0; }
+.ocp-viewer section > p, .ocp-viewer .v-layer p { max-width: 46em; }
+.ocp-viewer h2 { font-size: 26px; line-height: 1.2; margin: 0 0 6px; letter-spacing: -.01em; }
+.ocp-viewer h3 { font-size: 19px; line-height: 1.3; margin: 0 0 4px; }
+.ocp-viewer h4 { font-size: 15px; margin: 16px 0 4px; }
+.ocp-viewer section { padding-top: 36px; scroll-margin-top: 70px; }
+.ocp-viewer section > h3 { margin-top: 32px; }
+.ocp-viewer .v-original { font-size: 14px; line-height: 1.5; color: var(--v-soft); }
+.ocp-viewer .v-id { margin: 0 0 8px; font-size: 14px; color: var(--v-soft); }
+.ocp-viewer .v-note { font-size: 14px; color: var(--v-soft); }
+.ocp-viewer .v-type { display: block; font-size: 14px; color: var(--v-soft); margin: 2px 0; }
+.ocp-viewer .v-up { margin: 20px 0 0; }
+.ocp-viewer .v-whole { margin-top: 22px; }
+.ocp-viewer .v-whole a { font-weight: 700; }
+.ocp-viewer.v-at-base .v-assembled { display: none; }
+
+/* Where you are */
+.ocp-viewer .v-nav { background: var(--v-bg); border-bottom: 1px solid var(--v-line); z-index: 5; }
+.ocp-viewer .v-nav div { display: flex; flex-wrap: wrap; gap: 0 4px; }
+.ocp-viewer .v-tabs a { padding: 12px 10px; color: var(--v-ink); text-decoration: none; }
+.ocp-viewer .v-tabs a:hover { background: var(--v-wash); }
+.ocp-viewer .v-tabs a[aria-current] { font-weight: 700; box-shadow: inset 0 -3px var(--v-ink); }
+.ocp-viewer .v-jumps a { font-size: 14px; padding: 6px 10px 10px; }
+@media (min-width: 900px) {
+  .ocp-viewer .v-nav { position: sticky; top: 0; }
+  .ocp-viewer section, .ocp-viewer article { scroll-margin-top: 90px; }
+}
+
+/* The package, piece by piece */
+.ocp-viewer .v-frame { border: 3px solid var(--v-ink); padding-inline: 20px; margin-top: 18px; }
+.ocp-viewer .v-layer { display: grid; grid-template-columns: minmax(0, 230px) minmax(0, 1fr); gap: 4px 32px; padding: 18px 0; border-top: 1px solid var(--v-line); margin: 0; }
+.ocp-viewer .v-layer:first-child { border-top: 0; }
+.ocp-viewer .v-layer p { margin: 0 0 4px; font-size: 15px; }
+.ocp-viewer .v-base { background: var(--v-base); color: var(--v-on-base); margin-inline: -20px; padding-inline: 20px; border-top: 0; }
+.ocp-viewer .v-base a { color: inherit; }
+.ocp-viewer .v-bricks, .ocp-viewer .v-ghosts { display: flex; flex-wrap: wrap; gap: 6px; align-content: start; }
+.ocp-viewer .v-bricks a { padding: 9px 13px; text-decoration: none; font-size: 15px; line-height: 1.3; border: 1px solid var(--v-link); }
+.ocp-viewer .v-bricks a.v-own { background: var(--v-ink); border-color: var(--v-ink); color: var(--v-bg); }
+.ocp-viewer .v-bricks a:hover { outline: 3px solid #2f9fd0; outline-offset: 1px; }
+.ocp-viewer .v-bricks small { display: block; font-size: 13px; opacity: .8; }
+.ocp-viewer .v-ghosts i { font: 14px var(--v-mono); border: 1px dashed var(--v-soft); color: var(--v-soft); padding: 7px 11px; }
+
+/* Tables */
+.ocp-viewer .v-scroll { overflow-x: auto; }
+.ocp-viewer table { border-collapse: collapse; width: 100%; font-size: 15px; line-height: 1.5; }
+.ocp-viewer th, .ocp-viewer td { text-align: start; vertical-align: top; padding: 8px 14px 8px 0; border: 0; border-bottom: 1px solid var(--v-line); color: inherit; font-size: inherit; white-space: normal; }
+.ocp-viewer thead th { border-bottom: 2px solid var(--v-ink); font-weight: 600; }
+.ocp-viewer td > p { margin: 0 0 4px; }
+.ocp-viewer .v-fields td:first-child { width: 22%; }
+.ocp-viewer .v-fields td:last-child:not(:nth-child(2)) { width: 16%; }
+.ocp-viewer td.v-need { white-space: nowrap; }
+.ocp-viewer .v-fields tr.v-d1 > td:first-child { padding-left: 22px; }
+.ocp-viewer .v-fields tr.v-d2 > td:first-child { padding-left: 44px; }
+.ocp-viewer .v-fields tr.v-d3 > td:first-child { padding-left: 66px; }
+.ocp-viewer .v-small td { font-size: 14px; padding: 5px 12px 5px 0; }
+.ocp-viewer .v-small td:first-child { width: 1%; min-width: 110px; }
+.ocp-viewer .v-small:not(.v-facts) td:last-child { color: var(--v-soft); }
+.ocp-viewer .v-facts { margin-top: 10px; }
+.ocp-viewer .v-facts td:first-child { min-width: 150px; color: var(--v-soft); }
+.ocp-viewer .v-index { margin-bottom: 26px; }
+.ocp-viewer dl.v-terms { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 20px; margin: 12px 0 18px; }
+.ocp-viewer dt { font-weight: 700; }
+.ocp-viewer dd { margin: 0; max-width: 46em; }
+.ocp-viewer details { border-top: 1px solid var(--v-line); }
+.ocp-viewer td details { border: 0; }
+.ocp-viewer summary { cursor: pointer; padding: 10px 0; color: var(--v-link); }
+.ocp-viewer td summary { padding: 0; }
+.ocp-viewer .v-places { margin: 8px 0; padding: 0; list-style: none; font-size: 14px; }
+.ocp-viewer .v-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 24px 40px; margin-top: 14px; }
+
+/* Finding a constraint */
+.ocp-viewer .v-tools { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+.ocp-viewer .v-tools label { flex: 1 1 280px; display: grid; gap: 4px; font-weight: 600; font-size: inherit; color: inherit; }
+.ocp-viewer .v-tools input { font: inherit; font-weight: 400; color: var(--v-ink); background: var(--v-bg); border: 1px solid var(--v-soft); min-height: 44px; padding: 6px 12px; width: 100%; }
+.ocp-viewer .v-side { display: flex; gap: 4px; align-self: end; }
+.ocp-viewer button { font: inherit; cursor: pointer; border: 0; }
+.ocp-viewer .v-side button { min-height: 44px; padding: 4px 14px; background: var(--v-wash); color: var(--v-ink); }
+.ocp-viewer .v-side button[aria-pressed=true] { background: var(--v-ink); color: var(--v-bg); }
+.ocp-viewer .v-none { font-weight: 600; padding: 14px; background: var(--v-wash); }
+
+/* One item with its examples */
+.ocp-viewer article { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 8px 40px; padding: 26px 0; border-top: 1px solid var(--v-line); }
+.ocp-viewer .v-alone article { border: 0; padding-top: 12px; }
+.ocp-viewer .v-alone h3 { font-size: 26px; }
+.ocp-viewer figure { margin: 0 0 14px; }
+.ocp-viewer figure > p { margin: 0 0 6px; }
+.ocp-viewer figcaption { font-size: 15px; margin-top: 6px; }
+.ocp-viewer figcaption strong { color: var(--v-hot); }
+
+/* Any solution as tables */
+.ocp-viewer .v-data { width: auto; font-size: 13px; }
+.ocp-viewer .v-data th, .ocp-viewer .v-data td { padding: 3px 12px 3px 6px; border-bottom: 1px solid var(--v-line); }
+.ocp-viewer .v-data .v-data th, .ocp-viewer .v-data .v-data td { padding-block: 1px; }
+.ocp-viewer .v-bad { outline: 3px solid var(--v-hot); outline-offset: -2px; }
+
+/* A schedule */
+.ocp-viewer .v-plan { border-collapse: separate; border-spacing: 3px; width: auto; font-size: 14px; }
+.ocp-viewer .v-plan th, .ocp-viewer .v-plan td { border: 0; padding: 0; vertical-align: middle; }
+.ocp-viewer .v-plan thead th { font-weight: 400; font-size: 13px; text-align: center; color: var(--v-soft); line-height: 1.25; padding-bottom: 3px; min-width: 40px; }
+.ocp-viewer .v-plan small { display: block; font-size: 13px; }
+.ocp-viewer .v-plan tbody th { padding: 0 10px 0 4px; white-space: nowrap; font-weight: 600; }
+.ocp-viewer .v-plan td { height: 38px; min-width: 40px; text-align: center; background: light-dark(#eef3f2, #1b3236); position: relative; }
+.ocp-viewer .v-plan b { font-weight: 600; }
+.ocp-viewer .v-plan .v-wide b { font-size: 13px; padding-inline: 3px; }
+.ocp-viewer .v-plan .v-day { background: #ffd966; color: #14201f; }
+.ocp-viewer .v-plan .v-evening { background: #ff9a76; color: #14201f; }
+.ocp-viewer .v-plan .v-night { background: #27345f; color: #fff; }
+.ocp-viewer .v-plan .v-other { background: #b9c4c2; color: #14201f; }
+.ocp-viewer .v-plan td.v-past { opacity: .62; background-image: repeating-linear-gradient(135deg, transparent 0 5px, rgb(128 128 128 / .4) 5px 7px); }
+.ocp-viewer .v-plan .v-bad { outline: 0; box-shadow: 0 0 0 3px var(--v-hot); }
+.ocp-viewer .v-plan tbody th.v-bad { color: var(--v-hot); box-shadow: none; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 4px; }
+.ocp-viewer .v-plan .v-count td { height: 28px; font-size: 13px; background: none; }
+.ocp-viewer .v-plan .v-count th { font-weight: 400; font-size: 13px; }
+.ocp-viewer .v-plan .v-count .v-bad { color: var(--v-hot); font-weight: 700; }
+.ocp-viewer .v-plan sup { position: absolute; inset: auto 0 2px; font-size: 11px; line-height: 1; }
+.ocp-viewer .v-plan td:has(sup) { padding-bottom: 11px; }
+.ocp-viewer .v-plan td.v-note { background: none; text-align: start; padding-left: 10px; min-width: 170px; line-height: 1.4; height: auto; }
+.ocp-viewer .v-plan.v-long { border-spacing: 2px; font-size: 13px; }
+.ocp-viewer .v-plan.v-long th, .ocp-viewer .v-plan.v-long td { min-width: 30px; }
+
+/* One solution measured */
+.ocp-viewer .v-measured { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 10px 36px; }
+.ocp-viewer .v-measured h2 { font-size: 22px; margin-bottom: 10px; }
+.ocp-viewer .v-measured h3 { font-size: 16px; }
+.ocp-viewer .v-measured ul:not(.v-places) { list-style: none; margin: 0 0 16px; padding: 0; }
+.ocp-viewer .v-measured ul:not(.v-places) li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; border-bottom: 1px solid var(--v-line); padding: 4px 0; font-size: 15px; }
+.ocp-viewer .v-measured li > b { flex: none; font-variant-numeric: tabular-nums; }
+.ocp-viewer .v-measured li.v-sum { border-bottom: 0; font-size: 18px; font-weight: 700; }
+.ocp-viewer .v-measured .v-verdict { font-weight: 600; }
+.ocp-viewer .v-measured button { background: none; color: var(--v-link); padding: 2px 0; text-align: start; text-decoration: underline; text-underline-offset: 3px; }
+.ocp-viewer .v-measured button[aria-pressed=true] { background: var(--v-hot); color: light-dark(#fff, #14201f); padding-inline: 8px; text-decoration: none; }
+.ocp-viewer .v-picking .v-bad:not(.v-on) { outline: 0; box-shadow: none; }
+.ocp-viewer .v-picking .v-plan tbody th.v-bad:not(.v-on) { color: inherit; text-decoration: none; }
+.ocp-viewer .v-picking .v-count .v-bad:not(.v-on) { color: inherit; font-weight: 400; }
+
+@media (max-width: 820px) {
+  .ocp-viewer .v-measured, .ocp-viewer article, .ocp-viewer .v-layer { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  .ocp-viewer .v-tabs a { padding: 10px 8px; }
+  .ocp-viewer .v-plan td, .ocp-viewer .v-plan thead th { min-width: 34px; }
+  .ocp-viewer .v-plan td.v-note { min-width: 150px; }
+  .ocp-viewer .v-index { font-size: 14px; }
+  .ocp-viewer .v-index th, .ocp-viewer .v-index td { padding-right: 8px; }
+  .ocp-viewer .v-fields thead { display: none; }
+  .ocp-viewer .v-fields tr { display: grid; padding-block: 10px; border-bottom: 1px solid var(--v-line); }
+  .ocp-viewer .v-fields td, .ocp-viewer .v-fields td:first-child, .ocp-viewer .v-fields td:last-child { width: auto; border: 0; padding: 3px 0; }
+  .ocp-viewer .v-fields tr.v-d1 { padding-left: 16px; }
+  .ocp-viewer .v-fields tr.v-d2 { padding-left: 32px; }
+  .ocp-viewer .v-fields tr.v-d3 { padding-left: 44px; }
+  .ocp-viewer .v-fields tr > td:first-child { padding-left: 0 !important; }
+}

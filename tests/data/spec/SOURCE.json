@@ -1,0 +1,45 @@
+{
+  "commit": "40c304d3d6e6f4c1cecff5a3c7e64e83aae9a41e",
+  "copies": [
+    {
+      "from": "problems/routing.vehicles/base",
+      "to": "tests/data/spec/problems/routing.vehicles/base"
+    },
+    {
+      "from": "problems/routing.vehicles/constraints",
+      "to": "tests/data/spec/problems/routing.vehicles/constraints"
+    },
+    {
+      "from": "problems/routing.vehicles/objectives",
+      "to": "tests/data/spec/problems/routing.vehicles/objectives"
+    },
+    {
+      "from": "problems/routing.vehicles/0.3.0",
+      "to": "tests/data/spec/problems/routing.vehicles/0.3.0"
+    },
+    {
+      "from": "problems/scheduling.shifts/base",
+      "to": "tests/data/spec/problems/scheduling.shifts/base"
+    },
+    {
+      "from": "problems/scheduling.shifts/constraints",
+      "to": "tests/data/spec/problems/scheduling.shifts/constraints"
+    },
+    {
+      "from": "problems/scheduling.shifts/objectives",
+      "to": "tests/data/spec/problems/scheduling.shifts/objectives"
+    },
+    {
+      "from": "problems/scheduling.shifts/0.3.0",
+      "to": "tests/data/spec/problems/scheduling.shifts/0.3.0"
+    },
+    {
+      "from": "examples/definitions/scheduling.shifts",
+      "to": "tests/data/spec/examples/definitions/scheduling.shifts"
+    },
+    {
+      "from": "examples/definitions/com.example/shifts-with-hours",
+      "to": "tests/data/spec/examples/definitions/com.example/shifts-with-hours"
+    }
+  ]
+}

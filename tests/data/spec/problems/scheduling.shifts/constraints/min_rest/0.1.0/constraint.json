@@ -1,0 +1,84 @@
+{
+  "kind": "ConstraintPackage",
+  "id": "min_rest",
+  "version": "0.1.0",
+  "base": {
+    "id": "scheduling.shifts",
+    "version": "^0.3.0"
+  },
+  "unit": "min",
+  "description": "Between the end of an employee's shift and the start of their next, at least `minutes` pass. A day off between them does not matter; only the time does. The last shift in history counts before the first in the horizon. The violation is the sum over shifts in the horizon of the minutes short.",
+  "parametersSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "minutes"
+    ],
+    "properties": {
+      "minutes": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 1440
+      },
+      "employees": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "default": []
+      }
+    }
+  },
+  "parameterFields": [
+    {
+      "name": "minutes",
+      "unit": "min",
+      "whenAbsent": null,
+      "description": "The shortest rest between the end of one shift and the start of the next."
+    },
+    {
+      "name": "employees",
+      "unit": null,
+      "whenAbsent": null,
+      "description": "The employees the instance applies to, by ID. Empty: every employee."
+    }
+  ],
+  "location": "A shift that starts too soon after the employee's previous one: its entry in the schedule.",
+  "penalty": null,
+  "satisfiedWithin": 0,
+  "input": {
+    "fields": [],
+    "vendorData": [],
+    "requires": [],
+    "requiresWhenSoft": []
+  },
+  "inputFields": [],
+  "issueCodes": [],
+  "metrics": [],
+  "module": {
+    "path": "measure.py",
+    "digest": {
+      "sha256": "b6ca384c5683a43d5017261a83c98e2e596a6062846b42ca47b9701b14d3034c"
+    },
+    "runtime": "python3-stdlib"
+  },
+  "cases": [
+    {
+      "path": "cases/rest-too-short.json",
+      "digest": {
+        "sha256": "4d3a43fc6daff6c4a1f65752d60cb1374597c52622a2ab01b80cbf9fff65c210"
+      },
+      "layer": "problem_definition_evaluation"
+    },
+    {
+      "path": "cases/scope-names-unknown-employee.json",
+      "digest": {
+        "sha256": "3f70da80f81e8f11277bd172299c7888c8f86d5ab30f1e1eda15516061bd727b"
+      },
+      "layer": "problem_definition_input"
+    }
+  ],
+  "extensions": {}
+}

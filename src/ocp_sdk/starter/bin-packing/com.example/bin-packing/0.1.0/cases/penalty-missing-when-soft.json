@@ -1,0 +1,61 @@
+{
+  "kind": "ProblemDefinitionCaseFile",
+  "name": "penalty-missing-when-soft",
+  "layer": "problem_definition_input",
+  "source": "A soft all_items_packed with an item that has no penalty",
+  "package": {
+    "kind": "constraint",
+    "id": "all_items_packed",
+    "version": "0.1.0"
+  },
+  "request": {
+    "input": {
+      "binCapacity": 10,
+      "currency": "EUR",
+      "items": [
+        {
+          "id": "a",
+          "weight": 6,
+          "unpackedPenalty": 5
+        },
+        {
+          "id": "b",
+          "weight": 5,
+          "unpackedPenalty": 5
+        },
+        {
+          "id": "c",
+          "weight": 4
+        },
+        {
+          "id": "d",
+          "weight": 3,
+          "unpackedPenalty": 2
+        }
+      ]
+    },
+    "objectives": [],
+    "constraints": [
+      {
+        "id": "all_items_packed",
+        "instanceId": "all_items_packed",
+        "hardness": "soft",
+        "weight": 1,
+        "parameters": {}
+      }
+    ]
+  },
+  "expected": {
+    "valid": false,
+    "combinedObjective": null,
+    "metrics": [],
+    "constraints": [],
+    "issues": [
+      {
+        "code": "MISSING_REQUIRED_DATA",
+        "path": "/input/items/2/unpackedPenalty",
+        "message": "all_items_packed selected soft needs /items/-/unpackedPenalty"
+      }
+    ]
+  }
+}

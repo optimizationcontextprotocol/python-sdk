@@ -1,0 +1,49 @@
+{
+  "kind": "ProblemDefinitionCaseFile",
+  "name": "input-breaks-schema",
+  "layer": "problem_definition_input",
+  "source": "An item with a negative weight",
+  "package": {
+    "kind": "base",
+    "id": "com.example/bin-packing",
+    "version": "0.1.0"
+  },
+  "request": {
+    "input": {
+      "binCapacity": 10,
+      "items": [
+        {
+          "id": "a",
+          "weight": -1
+        },
+        {
+          "id": "b",
+          "weight": 5
+        },
+        {
+          "id": "c",
+          "weight": 4
+        },
+        {
+          "id": "d",
+          "weight": 3
+        }
+      ]
+    },
+    "objectives": [],
+    "constraints": []
+  },
+  "expected": {
+    "valid": false,
+    "combinedObjective": null,
+    "metrics": [],
+    "constraints": [],
+    "issues": [
+      {
+        "code": "INVALID_DATA",
+        "path": "/input/items/0/weight",
+        "message": "see path"
+      }
+    ]
+  }
+}

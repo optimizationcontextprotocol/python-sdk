@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="{{language}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<style>
+{{css}}
+:root { color-scheme: light dark; }
+body { margin: 0; background: light-dark(#fff, #0c1a1c); color: light-dark(#14201f, #e7efee); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+header { background: light-dark(#0b5a60, #0a3b40); color: #fff; padding: 30px 0; }
+header h1 { font-size: 34px; line-height: 1.15; margin: 0 0 8px; }
+header p { margin: 0 0 4px; max-width: 46em; }
+.in { max-width: 1180px; margin: auto; padding-inline: max(4vw, 16px); }
+.ocp-viewer { padding-bottom: 64px; }
+</style>
+</head>
+<body>
+<header><div class="in"><h1>{{title}}</h1><p>Problem Definition <code>{{id}}</code> {{version}}</p><p>{{lead}}</p></div></header>
+<main class="in" id="viewer"><noscript>This page needs JavaScript.</noscript></main>
+<script type="application/json" id="package">{{package}}</script>
+<script type="module">
+{{js}}
+mount(document.getElementById("viewer"), JSON.parse(document.getElementById("package").textContent));
+</script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+{
+  "kind": "ConstraintPackage",
+  "id": "honor_requests",
+  "version": "0.1.0",
+  "base": {
+    "id": "scheduling.shifts",
+    "version": "^0.3.0"
+  },
+  "unit": "1",
+  "description": "Each request is met: on its date, the employee holds the shift type asked for, or a day off if it asks for one. The violation is the number of requests not met.",
+  "parametersSchema": {
+    "type": "object",
+    "maxProperties": 0
+  },
+  "parameterFields": [],
+  "location": "A request not met: the request.",
+  "penalty": "The sum of the weights of the requests not met.",
+  "satisfiedWithin": 0,
+  "input": {
+    "fields": [
+      {
+        "path": "/requests",
+        "schema": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "employee",
+              "date",
+              "shift"
+            ],
+            "properties": {
+              "employee": {
+                "type": "string",
+                "minLength": 1
+              },
+              "date": {
+                "type": "string",
+                "format": "date"
+              },
+              "shift": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1
+              },
+              "weight": {
+                "type": "number",
+                "minimum": 0
+              },
+              "vendorData": {
+                "$ref": "https://optimizationcontextprotocol.io/schemas/draft/core.json#/$defs/VendorData"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "vendorData": [],
+    "requires": [],
+    "requiresWhenSoft": []
+  },
+  "inputFields": [
+    {
+      "path": "/requests",
+      "description": "What employees ask for: a shift type, or a day off (shift null), on a date.",
+      "unit": null,
+      "presence": "optional",
+      "requiredBy": [],
+      "requiredWhenSoft": [],
+      "whenAbsent": "No requests.",
+      "whenEmpty": "No requests."
+    },
+    {
+      "path": "/requests/-/weight",
+      "description": "How much the request counts when honor_requests is soft: its penalty when not met.",
+      "unit": "1",
+      "presence": "optional",
+      "requiredBy": [],
+      "requiredWhenSoft": [
+        "honor_requests"
+      ],
+      "whenAbsent": "No weight: honor_requests can be selected only hard.",
+      "whenEmpty": null
+    }
+  ],
+  "issueCodes": [],
+  "metrics": [],
+  "module": {
+    "path": "measure.py",
+    "digest": {
+      "sha256": "5d9eb5692e12d325610d272636f98f5ddc7f6c763d7444b2b1b9ebf425d7e2ae"
+    },
+    "runtime": "python3-stdlib"
+  },
+  "cases": [
+    {
+      "path": "cases/hard-requests-without-weights.json",
+      "digest": {
+        "sha256": "f9ffed00087cd68cc3a31d5c8033173339b51509d667f2b80ef61c8075867d14"
+      },
+      "layer": "problem_definition_input"
+    },
+    {
+      "path": "cases/request-names-unknown-employee.json",
+      "digest": {
+        "sha256": "3c1f2bba2b6a93f22c073dcecf7cbca0059ef2526dadac887fcfffb870957246"
+      },
+      "layer": "problem_definition_input"
+    },
+    {
+      "path": "cases/requests-empty.json",
+      "digest": {
+        "sha256": "69bcece7fa1379b0bc053f3e8e32a0e2e36bddf7c3ac0a12f977a69e093f4309"
+      },
+      "layer": "problem_definition_evaluation"
+    },
+    {
+      "path": "cases/requests-left-out.json",
+      "digest": {
+        "sha256": "c1827bd47f55d9782d5e08d11248399b766e34153ea9bc6accab36b3304c0fdb"
+      },
+      "layer": "problem_definition_evaluation"
+    },
+    {
+      "path": "cases/requests-not-met.json",
+      "digest": {
+        "sha256": "311e204151ee1a147b1969187ec28191059e8a06dd1f5c6f5b3b1987713db28a"
+      },
+      "layer": "problem_definition_evaluation"
+    },
+    {
+      "path": "cases/soft-requests-without-weights.json",
+      "digest": {
+        "sha256": "e08a02fb4bbf54496aa666c8d9b2a9222a7a0777a32ec9dea5abcc177b700eb5"
+      },
+      "layer": "problem_definition_input"
+    }
+  ],
+  "extensions": {}
+}

@@ -1,0 +1,96 @@
+{
+  "kind": "ConstraintPackage",
+  "id": "max_shifts_per_week",
+  "version": "0.1.0",
+  "base": {
+    "id": "scheduling.shifts",
+    "version": "^0.3.0"
+  },
+  "unit": "1",
+  "description": "No employee works more than `shifts` shifts in a week. Weeks are seven-date blocks from the horizon's start; the last may be shorter and has the same limit. History does not count. The violation is the sum over employees and weeks of the shifts over the limit.",
+  "parametersSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "shifts"
+    ],
+    "properties": {
+      "shifts": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "employees": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "default": []
+      }
+    }
+  },
+  "parameterFields": [
+    {
+      "name": "shifts",
+      "unit": "1",
+      "whenAbsent": null,
+      "description": "The most shifts an employee works in one week."
+    },
+    {
+      "name": "employees",
+      "unit": null,
+      "whenAbsent": null,
+      "description": "The employees the instance applies to, by ID. Empty: every employee."
+    }
+  ],
+  "location": "An employee's week over the limit: the employee's row, with the week's first and last dates as detail.",
+  "locationDetailSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "description": "The week: its first and last dates.",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "from",
+      "to"
+    ],
+    "properties": {
+      "from": {
+        "type": "string",
+        "format": "date"
+      },
+      "to": {
+        "type": "string",
+        "format": "date"
+      }
+    }
+  },
+  "penalty": null,
+  "satisfiedWithin": 0,
+  "input": {
+    "fields": [],
+    "vendorData": [],
+    "requires": [],
+    "requiresWhenSoft": []
+  },
+  "inputFields": [],
+  "issueCodes": [],
+  "metrics": [],
+  "module": {
+    "path": "measure.py",
+    "digest": {
+      "sha256": "8d67f19f91f6b3140e545f15e688e402585518e08da019994cd72a193090d3ff"
+    },
+    "runtime": "python3-stdlib"
+  },
+  "cases": [
+    {
+      "path": "cases/weeks-over-limit.json",
+      "digest": {
+        "sha256": "c24a9d4022e73bb9cebf989472e2c6a495bd2a8ed0909ad5b6d514a01419c6b2"
+      },
+      "layer": "problem_definition_evaluation"
+    }
+  ],
+  "extensions": {}
+}

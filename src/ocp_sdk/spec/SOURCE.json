@@ -1,0 +1,29 @@
+{
+  "commit": "40c304d3d6e6f4c1cecff5a3c7e64e83aae9a41e",
+  "copies": [
+    {
+      "from": "schema/draft/core.schema.json",
+      "to": "src/ocp_sdk/spec/core.schema.json"
+    },
+    {
+      "from": "scripts/assembler.py",
+      "to": "src/ocp_sdk/spec/assembler.py"
+    },
+    {
+      "from": "problems/published-whole.json",
+      "to": "src/ocp_sdk/spec/published-whole.json"
+    },
+    {
+      "from": "viewer/definition-viewer.js",
+      "to": "src/ocp_sdk/spec/viewer/definition-viewer.js"
+    },
+    {
+      "from": "viewer/definition-viewer.css",
+      "to": "src/ocp_sdk/spec/viewer/definition-viewer.css"
+    },
+    {
+      "from": "viewer/page.html",
+      "to": "src/ocp_sdk/spec/viewer/page.html"
+    }
+  ]
+}

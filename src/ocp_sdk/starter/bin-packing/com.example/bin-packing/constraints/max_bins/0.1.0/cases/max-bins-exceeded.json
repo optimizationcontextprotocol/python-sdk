@@ -1,0 +1,80 @@
+{
+  "kind": "PackageCaseFile",
+  "name": "max-bins-exceeded",
+  "layer": "problem_definition_evaluation",
+  "source": "Three bins with max_bins limit 2: one over, located at the list of bins",
+  "request": {
+    "input": {
+      "binCapacity": 10,
+      "items": [
+        {
+          "id": "a",
+          "weight": 6
+        },
+        {
+          "id": "b",
+          "weight": 5
+        },
+        {
+          "id": "c",
+          "weight": 4
+        },
+        {
+          "id": "d",
+          "weight": 3
+        }
+      ]
+    },
+    "objectives": [],
+    "constraints": [
+      {
+        "id": "max_bins",
+        "instanceId": "max_bins",
+        "hardness": "hard",
+        "weight": null,
+        "parameters": {
+          "limit": 2
+        }
+      }
+    ],
+    "solution": {
+      "bins": [
+        {
+          "items": [
+            "a"
+          ]
+        },
+        {
+          "items": [
+            "b"
+          ]
+        },
+        {
+          "items": [
+            "c",
+            "d"
+          ]
+        }
+      ]
+    }
+  },
+  "expected": {
+    "valid": true,
+    "metrics": [],
+    "constraints": [
+      {
+        "instanceId": "max_bins",
+        "violation": 1,
+        "penalty": null,
+        "locations": [
+          {
+            "path": "/solution/bins",
+            "amount": 1
+          }
+        ],
+        "reason": null
+      }
+    ],
+    "issues": []
+  }
+}

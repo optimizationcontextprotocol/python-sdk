@@ -1,0 +1,45 @@
+{
+  "kind": "ConstraintPackage",
+  "id": "bin_capacity",
+  "version": "0.1.0",
+  "base": {
+    "id": "com.example/bin-packing",
+    "version": "^0.1.0"
+  },
+  "unit": "kg",
+  "description": "Each bin's load, the sum of its items' weights, is at most binCapacity. The violation is the sum of the excess over the bins that exceed it by more than satisfiedWithin.",
+  "parametersSchema": {
+    "type": "object",
+    "maxProperties": 0
+  },
+  "parameterFields": [],
+  "location": "A bin over capacity, with the excess.",
+  "penalty": null,
+  "satisfiedWithin": 1e-09,
+  "input": {
+    "fields": [],
+    "vendorData": [],
+    "requires": [],
+    "requiresWhenSoft": []
+  },
+  "inputFields": [],
+  "issueCodes": [],
+  "metrics": [],
+  "module": {
+    "path": "measure.py",
+    "digest": {
+      "sha256": "d57364e03c8fb17accda40983ac207eab74161629edefdbf265f813d0b4b6dc9"
+    },
+    "runtime": "python3-stdlib"
+  },
+  "cases": [
+    {
+      "path": "cases/bin-over-capacity.json",
+      "digest": {
+        "sha256": "2b22fb0b64d03cfdb3189c7aa5733d671f70173f234be1e73cac91f7b956d711"
+      },
+      "layer": "problem_definition_evaluation"
+    }
+  ],
+  "extensions": {}
+}

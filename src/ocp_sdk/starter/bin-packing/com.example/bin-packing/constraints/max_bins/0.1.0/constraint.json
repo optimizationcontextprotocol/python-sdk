@@ -1,0 +1,72 @@
+{
+  "kind": "ConstraintPackage",
+  "id": "max_bins",
+  "version": "0.1.0",
+  "base": {
+    "id": "com.example/bin-packing",
+    "version": "^0.1.0"
+  },
+  "unit": "1",
+  "tolerance": {
+    "relative": 0,
+    "absolute": 0
+  },
+  "description": "The solution uses at most `limit` bins. The violation is the number of bins over the limit.",
+  "parametersSchema": {
+    "type": "object",
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "required": [
+      "limit"
+    ],
+    "additionalProperties": false
+  },
+  "parameterFields": [
+    {
+      "name": "limit",
+      "unit": "1",
+      "whenAbsent": null,
+      "description": "The most bins the solution may use. Required: there is no default."
+    }
+  ],
+  "location": "The plan as a whole: the list of bins, /solution/bins, with the number of bins over the limit.",
+  "penalty": null,
+  "satisfiedWithin": 0,
+  "input": {
+    "fields": [],
+    "vendorData": [],
+    "requires": [],
+    "requiresWhenSoft": []
+  },
+  "inputFields": [],
+  "issueCodes": [],
+  "metrics": [],
+  "module": {
+    "path": "measure.py",
+    "digest": {
+      "sha256": "a4fd0e6b4ac8635e81dc7496a481402d0516d115a2158507161f637cd5b2a240"
+    },
+    "runtime": "python3-stdlib"
+  },
+  "cases": [
+    {
+      "path": "cases/max-bins-exceeded.json",
+      "digest": {
+        "sha256": "264ca77c55ec7570d8c0afe5fe15a0010778e9a5485ee1e10e03086abcd3def6"
+      },
+      "layer": "problem_definition_evaluation"
+    },
+    {
+      "path": "cases/max-bins-without-limit.json",
+      "digest": {
+        "sha256": "d2e4f8dc1d9901810ac849274bc8ef713642310068375c9410561bf0b4a7164c"
+      },
+      "layer": "problem_definition_input"
+    }
+  ],
+  "extensions": {}
+}

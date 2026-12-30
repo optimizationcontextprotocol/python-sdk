@@ -1,0 +1,14 @@
+{
+  "description": "The Problem Definition versions published whole, as one package without a lock, before OCP 0.1. Every other version is built from a lock; the definition check accepts a definition written whole only when its ID, version and digest, the SHA-256 of its definition.json, are listed here (problem-definitions.mdx, \"Versions published whole\").",
+  "versions": [
+    {"id": "inventory.replenishment", "version": "0.1.0", "digest": {"sha256": "0e2a484b24db8da3868b095b866d1746a10259d3437ef82a95c1e426e42e3028"}},
+    {"id": "inventory.replenishment", "version": "0.1.1", "digest": {"sha256": "f9097cd9cf766b0cbcc49271287cd0e3a7de66eca1e79f9436365c2fcf309bc6"}},
+    {"id": "inventory.replenishment", "version": "0.2.0", "digest": {"sha256": "31787b9d89a259970a18783ebcbe84ae3543b2217af46db713cfe74bd038ab80"}},
+    {"id": "routing.vehicles", "version": "0.1.0", "digest": {"sha256": "79f159902b81a7cdb8e9050e438728fc31c6e0243437c1689ebbdc2aa70f958c"}},
+    {"id": "routing.vehicles", "version": "0.1.1", "digest": {"sha256": "3648322cb03229eeaa98e5190af15ca7ce98c3a861dd43f7a259c511c4286938"}},
+    {"id": "routing.vehicles", "version": "0.2.0", "digest": {"sha256": "7195af8c7228232613faaac254793e053f709d91a81b25dbd2e495726e50325a"}},
+    {"id": "scheduling.shifts", "version": "0.1.0", "digest": {"sha256": "61269589d9590624f021d9d69a2bc8bab2958b03fc97542cfafff9455f839b06"}},
+    {"id": "scheduling.shifts", "version": "0.1.1", "digest": {"sha256": "8c0aa2c3dc22be903f464a97994b9bed27b620a7bd59b9a6c55e14d62f5898a4"}},
+    {"id": "scheduling.shifts", "version": "0.2.0", "digest": {"sha256": "85bc3d159801fcdfb0c640329808c19091b86bf87a5acc87dc7934407ae72d4a"}}
+  ]
+}

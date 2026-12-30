@@ -1,0 +1,183 @@
+{
+  "kind": "ConstraintPackage",
+  "id": "coverage",
+  "version": "0.1.0",
+  "base": {
+    "id": "scheduling.shifts",
+    "version": "^0.3.0"
+  },
+  "unit": "1",
+  "description": "On each of a coverage row's dates, the number of employees on its shift type is at least its min and at most its max. The violation is the sum over rows and their dates of the employees short of min plus the employees over max.",
+  "parametersSchema": {
+    "type": "object",
+    "maxProperties": 0
+  },
+  "parameterFields": [],
+  "location": "A coverage row on a date it is not met: the row, with the date as detail.",
+  "locationDetailSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "description": "The date on which the row is not met.",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "date"
+    ],
+    "properties": {
+      "date": {
+        "type": "string",
+        "format": "date"
+      }
+    }
+  },
+  "penalty": null,
+  "satisfiedWithin": 0,
+  "input": {
+    "fields": [
+      {
+        "path": "/coverage",
+        "schema": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "shiftType",
+              "min"
+            ],
+            "properties": {
+              "shiftType": {
+                "type": "string",
+                "minLength": 1
+              },
+              "min": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "max": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "dates": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string",
+                  "format": "date"
+                }
+              },
+              "vendorData": {
+                "$ref": "https://optimizationcontextprotocol.io/schemas/draft/core.json#/$defs/VendorData"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "vendorData": [],
+    "requires": [],
+    "requiresWhenSoft": []
+  },
+  "inputFields": [
+    {
+      "path": "/coverage",
+      "description": "Coverage rows: how many employees work a shift type on given dates.",
+      "unit": null,
+      "presence": "optional",
+      "requiredBy": [
+        "coverage"
+      ],
+      "requiredWhenSoft": [],
+      "whenAbsent": "No coverage rows.",
+      "whenEmpty": "No rows: the coverage constraint always holds."
+    },
+    {
+      "path": "/coverage/-/min",
+      "description": "The fewest employees on the shift type on each of the row's dates.",
+      "unit": "1",
+      "presence": "required",
+      "requiredBy": [],
+      "requiredWhenSoft": [],
+      "whenAbsent": null,
+      "whenEmpty": null
+    },
+    {
+      "path": "/coverage/-/max",
+      "description": "The most employees on the shift type on each of the row's dates.",
+      "unit": "1",
+      "presence": "optional",
+      "requiredBy": [],
+      "requiredWhenSoft": [],
+      "whenAbsent": "No upper limit.",
+      "whenEmpty": null
+    },
+    {
+      "path": "/coverage/-/dates",
+      "description": "The dates the row applies on. At least one when given.",
+      "unit": null,
+      "presence": "optional",
+      "requiredBy": [],
+      "requiredWhenSoft": [],
+      "whenAbsent": "Every date of the horizon.",
+      "whenEmpty": null
+    }
+  ],
+  "issueCodes": [
+    {
+      "code": "MAX_BELOW_MIN",
+      "description": "A coverage row's max is below its min."
+    }
+  ],
+  "metrics": [],
+  "module": {
+    "path": "measure.py",
+    "digest": {
+      "sha256": "e2523586d3d1cd3519bad7956501633125ec237e2b8e3195a1dbbd4d6708a5df"
+    },
+    "runtime": "python3-stdlib"
+  },
+  "cases": [
+    {
+      "path": "cases/coverage-dates-left-out.json",
+      "digest": {
+        "sha256": "016e2e4e0fb5d3bd39b8f599b66518349c3913267f6c711ad59ad9d8d5a03dfb"
+      },
+      "layer": "problem_definition_evaluation"
+    },
+    {
+      "path": "cases/coverage-empty.json",
+      "digest": {
+        "sha256": "4f37d4b8a2eb8aba5b768cca20001b05e684c3b1a9bd641190b35b825c8081f6"
+      },
+      "layer": "problem_definition_evaluation"
+    },
+    {
+      "path": "cases/coverage-max-below-min.json",
+      "digest": {
+        "sha256": "234f635ad8db6900450e2a5f9154bf473b71f0f79ddb2029a18e6acee3974dd2"
+      },
+      "layer": "problem_definition_input"
+    },
+    {
+      "path": "cases/coverage-max-left-out.json",
+      "digest": {
+        "sha256": "68d0635837ed8210686d21025742282547e494cc5c0cc0fac798d1cec4a31dae"
+      },
+      "layer": "problem_definition_evaluation"
+    },
+    {
+      "path": "cases/coverage-not-met.json",
+      "digest": {
+        "sha256": "0e6f0c0ae48c035466afae37bb5a6c1b7e9e54e79bf3ab0789bcdf084b45e3a5"
+      },
+      "layer": "problem_definition_evaluation"
+    },
+    {
+      "path": "cases/coverage-selected-without-rows.json",
+      "digest": {
+        "sha256": "51bd871a1196c8f173fd8f89b69a4e83a5bafb729fc6d4d07a0a8eb476d514cd"
+      },
+      "layer": "problem_definition_input"
+    }
+  ],
+  "extensions": {}
+}

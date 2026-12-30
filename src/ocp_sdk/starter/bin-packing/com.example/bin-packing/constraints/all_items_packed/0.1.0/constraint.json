@@ -1,0 +1,128 @@
+{
+  "kind": "ConstraintPackage",
+  "id": "all_items_packed",
+  "version": "0.1.0",
+  "base": {
+    "id": "com.example/bin-packing",
+    "version": "^0.1.0"
+  },
+  "unit": "1",
+  "penaltyUnit": {
+    "fromInput": "/currency"
+  },
+  "tolerance": {
+    "relative": 0,
+    "absolute": 0
+  },
+  "description": "Every item is in a bin. The violation is the number of items in no bin.",
+  "parametersSchema": {
+    "type": "object",
+    "maxProperties": 0
+  },
+  "parameterFields": [],
+  "location": "An unpacked item, at its item in the input, with amount 1.",
+  "penalty": "The sum of the unpacked items' unpackedPenalty, in the input's currency.",
+  "satisfiedWithin": 0,
+  "input": {
+    "fields": [
+      {
+        "path": "/currency",
+        "schema": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        }
+      },
+      {
+        "path": "/items/-/unpackedPenalty",
+        "schema": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    ],
+    "vendorData": [],
+    "requires": [],
+    "requiresWhenSoft": []
+  },
+  "inputFields": [
+    {
+      "path": "/currency",
+      "description": "The ISO 4217 code of the currency that unpacked-item penalties are in.",
+      "unit": null,
+      "presence": "optional",
+      "requiredBy": [],
+      "requiredWhenSoft": [],
+      "whenAbsent": "The penalties are in one unnamed unit, the same for every item.",
+      "whenEmpty": null
+    },
+    {
+      "path": "/items/-/unpackedPenalty",
+      "description": "What leaving the item out of every bin costs.",
+      "unit": {
+        "fromInput": "/currency"
+      },
+      "presence": "optional",
+      "requiredBy": [],
+      "requiredWhenSoft": [
+        "all_items_packed"
+      ],
+      "whenAbsent": "0: leaving the item unpacked costs nothing. A soft all_items_packed requires a penalty on every item.",
+      "whenEmpty": null
+    }
+  ],
+  "issueCodes": [],
+  "metrics": [
+    {
+      "id": "unpacked_penalty",
+      "unit": {
+        "fromInput": "/currency"
+      },
+      "description": "The sum of the unpacked items' penalties; an absent penalty counts 0."
+    }
+  ],
+  "module": {
+    "path": "measure.py",
+    "digest": {
+      "sha256": "88ee06c4908afb1dcaf1a86371fc89252b5029c47057b98c2d19c2d241422a79"
+    },
+    "runtime": "python3-stdlib"
+  },
+  "cases": [
+    {
+      "path": "cases/currency-absent.json",
+      "digest": {
+        "sha256": "7d4abb064be1e003fe2fe8d8324cae0c44972058db155c817620e7e8ba1ed190"
+      },
+      "layer": "problem_definition_evaluation"
+    },
+    {
+      "path": "cases/items-unpacked-hard.json",
+      "digest": {
+        "sha256": "c29cd639d60d5d151e173329afe92264949686add0f3e6923f1cc50fa50c5bfb"
+      },
+      "layer": "problem_definition_evaluation"
+    },
+    {
+      "path": "cases/items-unpacked-soft.json",
+      "digest": {
+        "sha256": "e7f2813c2b7266bfd17006a88daaeca2cb12de8b05fd6a0da6a152bed3996ff6"
+      },
+      "layer": "problem_definition_evaluation"
+    },
+    {
+      "path": "cases/penalty-absent.json",
+      "digest": {
+        "sha256": "9a4f5c6f35b63bf98aac60b78dc60895a8097f7b45ae21e7332ee4c2dfe2e637"
+      },
+      "layer": "problem_definition_evaluation"
+    },
+    {
+      "path": "cases/penalty-missing-when-soft.json",
+      "digest": {
+        "sha256": "071e00978bd1ae755c024da05ca82c246754440f1c0f9458f9dd4169e9d1844a"
+      },
+      "layer": "problem_definition_input"
+    }
+  ],
+  "extensions": {}
+}

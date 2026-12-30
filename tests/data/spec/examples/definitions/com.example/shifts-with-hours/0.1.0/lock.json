@@ -1,0 +1,91 @@
+{
+  "kind": "ProblemDefinitionLock",
+  "id": "com.example/shifts-with-hours",
+  "version": "0.1.0",
+  "title": "Shift scheduling with weekly hour limits",
+  "assembler": {
+    "id": "io.optimizationcontextprotocol/assembler",
+    "version": "0.2.1",
+    "digest": {
+      "sha256": "c6836bead544af924be2ae8bad78695ac4d81c2daee9d0413189a93b01091c63"
+    }
+  },
+  "base": {
+    "id": "scheduling.shifts",
+    "version": "0.3.0",
+    "digest": {
+      "sha256": "aa58e08fc64006313b1bf4faf88fea63524e421367c4ab581dd2c2228ea91324"
+    }
+  },
+  "constraints": [
+    {
+      "id": "coverage",
+      "version": "0.1.0",
+      "digest": {
+        "sha256": "f433414c66ccfe464288bf2bf8ad936e8c9412ac692d5ff681b5c8ea537a66ec"
+      }
+    },
+    {
+      "id": "min_rest",
+      "version": "0.1.0",
+      "digest": {
+        "sha256": "b8c142bca453399c3ce01ff7d87e1cff461dc21c9307c9446d02c0ca692c776f"
+      }
+    },
+    {
+      "id": "max_consecutive_working_days",
+      "version": "0.1.0",
+      "digest": {
+        "sha256": "aa9d9edd721db7959429fbfd7f7fdfeea026422b1af4a5d45c6fbcdf698e1821"
+      }
+    },
+    {
+      "id": "max_shifts_per_week",
+      "version": "0.1.0",
+      "digest": {
+        "sha256": "d94fbabea330901af59d184f9f62482a2073e6304dcbbcf00d6f279673ed4d26"
+      }
+    },
+    {
+      "id": "honor_requests",
+      "version": "0.1.0",
+      "digest": {
+        "sha256": "32d97e1e2334db124313dff1a0161ae0a41275fad22c2b0bb92a2252dd9db68e"
+      }
+    },
+    {
+      "id": "com.example/max_hours_per_week",
+      "version": "0.1.0",
+      "digest": {
+        "sha256": "9f49966eb408cc675707e687061079dae1843a1ab3bad302e03579b60c6c820e"
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "id": "minimize_labor_cost",
+      "version": "0.1.0",
+      "digest": {
+        "sha256": "3e691b2e4e2326804d0ec170df3333b774122712f923c466d038a25a9df1a9e4"
+      }
+    },
+    {
+      "id": "minimize_workload_spread",
+      "version": "0.1.0",
+      "digest": {
+        "sha256": "607ea008cf1b77ffb5b70bd96937c8be7c64e241d63ba1540c5ff204eebc9885"
+      }
+    }
+  ],
+  "parts": [],
+  "cases": [
+    {
+      "path": "combinations/vendor-part-with-every-part.json",
+      "digest": {
+        "sha256": "efb2a6e4454b971ac7e48a20906d1e37165d683af477a0dde4d7cd3d357a298f"
+      },
+      "layer": "problem_definition_evaluation"
+    }
+  ],
+  "extensions": {}
+}

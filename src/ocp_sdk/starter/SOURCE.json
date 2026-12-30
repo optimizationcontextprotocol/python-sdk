@@ -1,0 +1,9 @@
+{
+  "commit": "40c304d3d6e6f4c1cecff5a3c7e64e83aae9a41e",
+  "copies": [
+    {
+      "from": "examples/definitions/bin-packing",
+      "to": "src/ocp_sdk/starter/bin-packing"
+    }
+  ]
+}

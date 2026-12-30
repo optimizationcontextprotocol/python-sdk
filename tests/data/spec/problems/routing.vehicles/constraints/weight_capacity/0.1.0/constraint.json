@@ -1,0 +1,45 @@
+{
+  "kind": "ConstraintPackage",
+  "id": "weight_capacity",
+  "version": "0.1.0",
+  "base": {
+    "id": "routing.vehicles",
+    "version": "^0.3.0"
+  },
+  "unit": "kg",
+  "description": "A route's load, the sum of its visits' weights, is at most its vehicle's weight capacity. The violation is the sum of the excess over the routes that exceed it by more than satisfiedWithin.",
+  "parametersSchema": {
+    "type": "object",
+    "maxProperties": 0
+  },
+  "parameterFields": [],
+  "location": "A route over its vehicle's weight capacity, with the excess.",
+  "penalty": null,
+  "satisfiedWithin": 1e-09,
+  "input": {
+    "fields": [],
+    "vendorData": [],
+    "requires": [],
+    "requiresWhenSoft": []
+  },
+  "inputFields": [],
+  "issueCodes": [],
+  "metrics": [],
+  "module": {
+    "path": "measure.py",
+    "digest": {
+      "sha256": "b9f93db74d1d48432f0c7528ee0686ca376604ce3df3a171103e055046e10632"
+    },
+    "runtime": "python3-stdlib"
+  },
+  "cases": [
+    {
+      "path": "cases/route-over-weight-capacity.json",
+      "digest": {
+        "sha256": "8f06d89b16a36ecbce88af3fa335c982d67a9fe05fa278403e5efc6f811f2c94"
+      },
+      "layer": "problem_definition_evaluation"
+    }
+  ],
+  "extensions": {}
+}

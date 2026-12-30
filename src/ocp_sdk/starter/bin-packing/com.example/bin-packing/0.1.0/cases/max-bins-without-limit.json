@@ -1,0 +1,57 @@
+{
+  "kind": "ProblemDefinitionCaseFile",
+  "name": "max-bins-without-limit",
+  "layer": "problem_definition_input",
+  "source": "max_bins without its limit, which has no default",
+  "package": {
+    "kind": "constraint",
+    "id": "max_bins",
+    "version": "0.1.0"
+  },
+  "request": {
+    "input": {
+      "binCapacity": 10,
+      "items": [
+        {
+          "id": "a",
+          "weight": 6
+        },
+        {
+          "id": "b",
+          "weight": 5
+        },
+        {
+          "id": "c",
+          "weight": 4
+        },
+        {
+          "id": "d",
+          "weight": 3
+        }
+      ]
+    },
+    "objectives": [],
+    "constraints": [
+      {
+        "id": "max_bins",
+        "instanceId": "max_bins",
+        "hardness": "hard",
+        "weight": null,
+        "parameters": {}
+      }
+    ]
+  },
+  "expected": {
+    "valid": false,
+    "combinedObjective": null,
+    "metrics": [],
+    "constraints": [],
+    "issues": [
+      {
+        "code": "UNSUPPORTED_SELECTION",
+        "path": "/constraints/0/parameters/limit",
+        "message": "see path"
+      }
+    ]
+  }
+}

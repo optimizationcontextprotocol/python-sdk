@@ -1,0 +1,50 @@
+{
+  "kind": "ObjectivePackage",
+  "id": "maximize_packed_weight",
+  "version": "0.1.0",
+  "base": {
+    "id": "com.example/bin-packing",
+    "version": "^0.1.0"
+  },
+  "metric": "packed_weight",
+  "direction": "maximize",
+  "parametersSchema": {
+    "type": "object",
+    "properties": {
+      "scale": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "default": 1
+      }
+    },
+    "additionalProperties": false
+  },
+  "parameterFields": [
+    {
+      "name": "scale",
+      "unit": "kg",
+      "whenAbsent": null,
+      "description": "What the combined objective divides the packed weight by. Recommended when both objectives are selected: the value of a plan the client already has."
+    }
+  ],
+  "input": {
+    "fields": [],
+    "vendorData": [],
+    "requires": [],
+    "requiresWhenSoft": []
+  },
+  "inputFields": [],
+  "issueCodes": [],
+  "metrics": [],
+  "module": null,
+  "cases": [
+    {
+      "path": "cases/weight-packed.json",
+      "digest": {
+        "sha256": "0141648b3f321cf607611fb355d079257a80456678e46f06c21cc7fcd0dfa5a7"
+      },
+      "layer": "problem_definition_evaluation"
+    }
+  ],
+  "extensions": {}
+}

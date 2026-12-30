@@ -1,0 +1,68 @@
+{
+  "kind": "ObjectivePackage",
+  "id": "minimize_workload_spread",
+  "version": "0.1.0",
+  "base": {
+    "id": "scheduling.shifts",
+    "version": "^0.3.0"
+  },
+  "metric": "workload_spread",
+  "direction": "minimize",
+  "parametersSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [],
+    "properties": {
+      "scale": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "default": 1
+      }
+    }
+  },
+  "parameterFields": [
+    {
+      "name": "scale",
+      "unit": "h",
+      "whenAbsent": null,
+      "description": "What the combined objective divides the value by, so that objectives in different units can be weighed; a typical value, such as the metric on a plan you have, is a good choice."
+    }
+  ],
+  "input": {
+    "fields": [],
+    "vendorData": [],
+    "requires": [],
+    "requiresWhenSoft": []
+  },
+  "inputFields": [],
+  "issueCodes": [],
+  "metrics": [
+    {
+      "id": "workload_spread",
+      "unit": "h",
+      "tolerance": {
+        "relative": 1e-09,
+        "absolute": 1e-09
+      },
+      "description": "The most hours any employee works in the horizon minus the fewest. History does not count."
+    }
+  ],
+  "module": {
+    "path": "measure.py",
+    "digest": {
+      "sha256": "48f13b3c0c4a3c764aeb4f5f4f10e737443e49a6c3d01d170201a8518dad2c41"
+    },
+    "runtime": "python3-stdlib"
+  },
+  "cases": [
+    {
+      "path": "cases/hourly-costs-left-out.json",
+      "digest": {
+        "sha256": "9e19d0bc4158e70c86cb0e4651e1831efea0e9300b0cab6e3e49341c3eff7c43"
+      },
+      "layer": "problem_definition_evaluation"
+    }
+  ],
+  "extensions": {}
+}

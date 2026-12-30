@@ -1,0 +1,63 @@
+{
+  "kind": "ObjectivePackage",
+  "id": "minimize_total_distance",
+  "version": "0.1.0",
+  "base": {
+    "id": "routing.vehicles",
+    "version": "^0.3.0"
+  },
+  "metric": "total_distance",
+  "direction": "minimize",
+  "parametersSchema": {
+    "type": "object",
+    "properties": {
+      "scale": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "default": 1
+      }
+    },
+    "additionalProperties": false
+  },
+  "parameterFields": [
+    {
+      "name": "scale",
+      "unit": "m",
+      "whenAbsent": null,
+      "description": "What the combined objective divides the total distance by. Recommended when several objectives are selected: the value of a plan the client already has."
+    }
+  ],
+  "input": {
+    "fields": [],
+    "vendorData": [],
+    "requires": [],
+    "requiresWhenSoft": []
+  },
+  "inputFields": [],
+  "issueCodes": [],
+  "metrics": [],
+  "module": {
+    "path": "measure.py",
+    "digest": {
+      "sha256": "bb29faa5f250ffbba0537bc86917e3908958028dfdd07a6bfdaea4a68d2f7907"
+    },
+    "runtime": "python3-stdlib"
+  },
+  "cases": [
+    {
+      "path": "cases/objectives-with-scales.json",
+      "digest": {
+        "sha256": "5803103044194cc68643bad4ba2589d2e87e06c094d65b10f656180897884f4d"
+      },
+      "layer": "problem_definition_evaluation"
+    },
+    {
+      "path": "cases/unsupported-selection-minimize-total-distance.json",
+      "digest": {
+        "sha256": "30f13b5c56e31b8a8460aab144b3055165e1360dbc8a66f61ca33956fe6d2d4e"
+      },
+      "layer": "problem_definition_input"
+    }
+  ],
+  "extensions": {}
+}

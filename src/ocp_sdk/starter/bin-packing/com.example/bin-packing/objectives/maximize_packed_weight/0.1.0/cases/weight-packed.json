@@ -1,0 +1,61 @@
+{
+  "kind": "PackageCaseFile",
+  "name": "weight-packed",
+  "layer": "problem_definition_evaluation",
+  "source": "One bin of 6 + 4 kg: packed_weight is 10",
+  "request": {
+    "input": {
+      "binCapacity": 10,
+      "items": [
+        {
+          "id": "a",
+          "weight": 6
+        },
+        {
+          "id": "b",
+          "weight": 5
+        },
+        {
+          "id": "c",
+          "weight": 4
+        },
+        {
+          "id": "d",
+          "weight": 3
+        }
+      ]
+    },
+    "objectives": [
+      {
+        "id": "maximize_packed_weight",
+        "weight": 1,
+        "parameters": {
+          "scale": 1
+        }
+      }
+    ],
+    "constraints": [],
+    "solution": {
+      "bins": [
+        {
+          "items": [
+            "a",
+            "c"
+          ]
+        }
+      ]
+    }
+  },
+  "expected": {
+    "valid": true,
+    "metrics": [
+      {
+        "id": "packed_weight",
+        "value": 10,
+        "reason": null
+      }
+    ],
+    "constraints": [],
+    "issues": []
+  }
+}

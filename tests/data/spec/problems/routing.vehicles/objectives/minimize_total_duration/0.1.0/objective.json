@@ -1,0 +1,56 @@
+{
+  "kind": "ObjectivePackage",
+  "id": "minimize_total_duration",
+  "version": "0.1.0",
+  "base": {
+    "id": "routing.vehicles",
+    "version": "^0.3.0"
+  },
+  "metric": "total_duration",
+  "direction": "minimize",
+  "parametersSchema": {
+    "type": "object",
+    "properties": {
+      "scale": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "default": 1
+      }
+    },
+    "additionalProperties": false
+  },
+  "parameterFields": [
+    {
+      "name": "scale",
+      "unit": "s",
+      "whenAbsent": null,
+      "description": "What the combined objective divides the total duration by. Recommended when several objectives are selected: the value of a plan the client already has."
+    }
+  ],
+  "input": {
+    "fields": [],
+    "vendorData": [],
+    "requires": [],
+    "requiresWhenSoft": []
+  },
+  "inputFields": [],
+  "issueCodes": [],
+  "metrics": [],
+  "module": {
+    "path": "measure.py",
+    "digest": {
+      "sha256": "191a67b9de3d088b23b88dcedd9d463dcee7ff16facfb4106b560d11bf485962"
+    },
+    "runtime": "python3-stdlib"
+  },
+  "cases": [
+    {
+      "path": "cases/objectives-with-scales-minimize-total-duration.json",
+      "digest": {
+        "sha256": "e5d680df4bf8f7464133a97e75b6a0ce7c6bc3ed7f07ed66b5df7f2ddf25bd41"
+      },
+      "layer": "problem_definition_evaluation"
+    }
+  ],
+  "extensions": {}
+}

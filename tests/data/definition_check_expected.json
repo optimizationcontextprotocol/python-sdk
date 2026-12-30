@@ -1,0 +1,235 @@
+{
+  "generatedBy": "scripts/sync_spec.py: node scripts/check-definitions.mjs <package>, per package; python3 scripts/packages.py check on tests/data/spec, as published and after each change in tests/part_mutations.py",
+  "commit": "40c304d3d6e6f4c1cecff5a3c7e64e83aae9a41e",
+  "packages": {
+    "examples/routing_vehicles/routing.vehicles/0.3.0": {
+      "ok": true,
+      "name": "routing.vehicles 0.3.0",
+      "cases": 47,
+      "layers": {
+        "problem_definition_evaluation": 33,
+        "problem_definition_input": 14
+      },
+      "evaluatorRuns": 44,
+      "schemaOnly": 3,
+      "coverage": [
+        "rules broken 6/6",
+        "constraints violated 5/5",
+        "added issue codes reported 2/2",
+        "metrics computed 5/5",
+        "objectives measured 3/3",
+        "optional fields left out 10/10",
+        "required fields refused 3/3"
+      ]
+    },
+    "tests/data/routing.vehicles/0.2.0": {
+      "ok": true,
+      "name": "routing.vehicles 0.2.0",
+      "cases": 38,
+      "layers": {
+        "problem_definition_evaluation": 28,
+        "problem_definition_input": 10
+      },
+      "evaluatorRuns": 36,
+      "schemaOnly": 2,
+      "coverage": [
+        "rules broken 6/6",
+        "constraints violated 5/5",
+        "added issue codes reported 2/2",
+        "metrics computed 5/5",
+        "objectives measured 3/3",
+        "optional fields left out 10/10"
+      ]
+    },
+    "tests/data/spec/examples/definitions/com.example/shifts-with-hours/0.1.0": {
+      "ok": true,
+      "name": "com.example/shifts-with-hours 0.1.0",
+      "cases": 39,
+      "layers": {
+        "problem_definition_input": 14,
+        "problem_definition_evaluation": 25
+      },
+      "evaluatorRuns": 36,
+      "schemaOnly": 3,
+      "coverage": [
+        "rules broken 4/4",
+        "constraints violated 6/6",
+        "added issue codes reported 3/3",
+        "metrics computed 2/2",
+        "objectives measured 2/2",
+        "optional fields left out 9/9",
+        "required fields refused 3/3"
+      ]
+    },
+    "tests/data/spec/problems/routing.vehicles/0.3.0": {
+      "ok": true,
+      "name": "routing.vehicles 0.3.0",
+      "cases": 47,
+      "layers": {
+        "problem_definition_evaluation": 33,
+        "problem_definition_input": 14
+      },
+      "evaluatorRuns": 44,
+      "schemaOnly": 3,
+      "coverage": [
+        "rules broken 6/6",
+        "constraints violated 5/5",
+        "added issue codes reported 2/2",
+        "metrics computed 5/5",
+        "objectives measured 3/3",
+        "optional fields left out 10/10",
+        "required fields refused 3/3"
+      ]
+    },
+    "tests/data/spec/problems/scheduling.shifts/0.3.0": {
+      "ok": true,
+      "name": "scheduling.shifts 0.3.0",
+      "cases": 41,
+      "layers": {
+        "problem_definition_input": 16,
+        "problem_definition_evaluation": 25
+      },
+      "evaluatorRuns": 39,
+      "schemaOnly": 2,
+      "coverage": [
+        "rules broken 4/4",
+        "constraints violated 5/5",
+        "added issue codes reported 3/3",
+        "metrics computed 2/2",
+        "objectives measured 2/2",
+        "optional fields left out 9/9",
+        "required fields refused 3/3"
+      ]
+    },
+    "src/ocp_sdk/starter/bin-packing/com.example/bin-packing/0.1.0": {
+      "ok": true,
+      "name": "com.example/bin-packing 0.1.0",
+      "cases": 25,
+      "layers": {
+        "problem_definition_evaluation": 18,
+        "problem_definition_input": 7
+      },
+      "evaluatorRuns": 21,
+      "schemaOnly": 4,
+      "coverage": [
+        "rules broken 2/2",
+        "constraints violated 3/3",
+        "added issue codes reported 0/0",
+        "metrics computed 5/5",
+        "objectives measured 2/2",
+        "optional fields left out 2/2",
+        "required fields refused 1/1"
+      ]
+    }
+  },
+  "parts": {
+    "as-published": {
+      "ok": true,
+      "lines": [
+        "18 bases and parts, 3 locks: digests, assembly, cases, input rules and version bumps hold"
+      ]
+    },
+    "case-edited": {
+      "ok": false,
+      "lines": [
+        "stale digest: problems/scheduling.shifts/constraints/min_rest/0.1.0/constraint.json (cases)"
+      ]
+    },
+    "pin-changed": {
+      "ok": false,
+      "lines": [
+        "stale pin: problems/scheduling.shifts/0.3.0/lock.json: constraint min_rest 0.1.0"
+      ]
+    },
+    "meaning-changed": {
+      "ok": false,
+      "lines": [
+        "problems/scheduling.shifts/constraints/min_rest/0.1.0/cases/rest-too-short.json: constraints differ: [{\"instanceId\":\"min_rest\",\"locations\":[],\"penalty\":null,\"reason\":null,\"violation\":0}], expected [{\"instanceId\":\"min_rest\",\"locations\":[{\"amount\":180,\"path\":\"/solution/schedule/0/days/1\"},{\"amount\":210,\"path\":\"/solution/schedule/2/days/0\"}],\"penalty\":null,\"reason\":null,\"violation\":390}]",
+        "examples/definitions/com.example/shifts-with-hours/0.1.0/cases/rest-too-short.json differs from the assembly",
+        "examples/definitions/com.example/shifts-with-hours/0.1.0/evaluator.py differs from the assembly",
+        "examples/definitions/com.example/shifts-with-hours/0.1.0/definition.json differs from the assembly",
+        "problems/scheduling.shifts/constraints/min_rest/0.1.0/cases/rest-too-short.json: constraints differ: [{\"instanceId\":\"min_rest\",\"locations\":[],\"penalty\":null,\"reason\":null,\"violation\":0}], expected [{\"instanceId\":\"min_rest\",\"locations\":[{\"amount\":180,\"path\":\"/solution/schedule/0/days/1\"},{\"amount\":210,\"path\":\"/solution/schedule/2/days/0\"}],\"penalty\":null,\"reason\":null,\"violation\":390}]",
+        "problems/scheduling.shifts/0.3.0/cases/rest-too-short.json differs from the assembly",
+        "problems/scheduling.shifts/0.3.0/evaluator.py differs from the assembly",
+        "problems/scheduling.shifts/0.3.0/definition.json differs from the assembly"
+      ]
+    },
+    "case-selects-another-part": {
+      "ok": false,
+      "lines": [
+        "problems/scheduling.shifts/constraints/min_rest/0.1.0/cases/rest-too-short.json: a constraint case selects coverage",
+        "problems/scheduling.shifts/constraints/min_rest/0.1.0/cases/rest-too-short.json: valid is False, expected True",
+        "examples/definitions/com.example/shifts-with-hours/0.1.0/cases/rest-too-short.json differs from the assembly",
+        "examples/definitions/com.example/shifts-with-hours/0.1.0/evaluator.py differs from the assembly",
+        "examples/definitions/com.example/shifts-with-hours/0.1.0/definition.json differs from the assembly",
+        "problems/scheduling.shifts/constraints/min_rest/0.1.0/cases/rest-too-short.json: a constraint case selects coverage",
+        "problems/scheduling.shifts/constraints/min_rest/0.1.0/cases/rest-too-short.json: valid is False, expected True",
+        "problems/scheduling.shifts/0.3.0/cases/rest-too-short.json differs from the assembly",
+        "problems/scheduling.shifts/0.3.0/evaluator.py differs from the assembly",
+        "problems/scheduling.shifts/0.3.0/definition.json differs from the assembly"
+      ]
+    },
+    "patch-changes-meaning": {
+      "ok": false,
+      "lines": [
+        "problems/scheduling.shifts/constraints/min_rest/0.1.1/cases/rest-too-short.json: constraints differ: [{\"instanceId\":\"min_rest\",\"locations\":[],\"penalty\":null,\"reason\":null,\"violation\":0}], expected [{\"instanceId\":\"min_rest\",\"locations\":[{\"amount\":180,\"path\":\"/solution/schedule/0/days/1\"},{\"amount\":210,\"path\":\"/solution/schedule/2/days/0\"}],\"penalty\":null,\"reason\":null,\"violation\":390}]",
+        "constraint min_rest 0.1.0 to 0.1.1: a patch bump, but the change needs a minor one (the module changed; 1 case(s) answered differently: cases/rest-too-short.json)"
+      ]
+    },
+    "written-whole": {
+      "ok": false,
+      "lines": [
+        "examples/definitions/com.example/written-whole/0.1.0/definition.json: written whole, without a lock, and not a version published whole before the first release (problems/published-whole.json): build it from a base and parts pinned by a lock"
+      ]
+    },
+    "lock-patches-a-version-published-whole": {
+      "ok": false,
+      "lines": [
+        "problems/routing.vehicles/0.2.1/lock.json: routing.vehicles 0.2.1 is built from a lock, so it cannot be the same version or a patch of 0.2.0, published whole: give it a new minor version"
+      ]
+    },
+    "one-part-and-no-combination-case": {
+      "ok": true,
+      "lines": [
+        "18 bases and parts, 4 locks: digests, assembly, cases, input rules and version bumps hold"
+      ]
+    },
+    "two-parts-and-no-combination-case": {
+      "ok": false,
+      "lines": [
+        "examples/definitions/com.example/few-parts/0.1.0/lock.json: coverage is in none of the lock's combination cases",
+        "examples/definitions/com.example/few-parts/0.1.0/lock.json: minimize_labor_cost is in none of the lock's combination cases"
+      ]
+    },
+    "last-digits-of-a-cost": {
+      "ok": true,
+      "lines": [
+        "18 bases and parts, 3 locks: digests, assembly, cases, input rules and version bumps hold"
+      ]
+    },
+    "cost-beyond-its-tolerance": {
+      "ok": false,
+      "lines": [
+        "problems/scheduling.shifts/0.3.0/combinations/weighted-sum-of-every-part.json: metrics differ: [{\"id\":\"labor_cost\",\"reason\":null,\"value\":1628},{\"id\":\"workload_spread\",\"reason\":null,\"value\":1}], expected [{\"id\":\"labor_cost\",\"reason\":null,\"value\":1628.001},{\"id\":\"workload_spread\",\"reason\":null,\"value\":1}]"
+      ]
+    },
+    "last-digits-of-the-combined-objective": {
+      "ok": true,
+      "lines": [
+        "18 bases and parts, 3 locks: digests, assembly, cases, input rules and version bumps hold"
+      ]
+    },
+    "combined-objective-beyond-its-tolerance": {
+      "ok": false,
+      "lines": [
+        "problems/scheduling.shifts/0.3.0/combinations/weighted-sum-of-every-part.json: combinedObjective differ: 12.628, expected 12.629"
+      ]
+    },
+    "exact-count-off-by-one": {
+      "ok": false,
+      "lines": [
+        "problems/scheduling.shifts/0.3.0/combinations/weighted-sum-of-every-part.json: constraints differ: [{\"instanceId\":\"coverage\",\"locations\":[],\"penalty\":null,\"reason\":null,\"violation\":0},{\"instanceId\":\"min_rest\",\"locations\":[],\"penalty\":null,\"reason\":null,\"violation\":0},{\"instanceId\":\"max_consecutive_working_days\",\"locations\":[],\"penalty\":null,\"reason\":null,\"violation\":0},{\"instanceId\":\"max_shifts_per_week\",\"locations\":[],\"penalty\":null,\"reason\":null,\"violation\":0},{\"instanceId\":\"honor_requests\",\"locations\":[{\"amount\":1,\"path\":\"/input/requests/1\"}],\"penalty\":1,\"reason\":null,\"violation\":1}], expected [{\"instanceId\":\"coverage\",\"locations\":[],\"penalty\":null,\"reason\":null,\"violation\":1},{\"instanceId\":\"min_rest\",\"locations\":[],\"penalty\":null,\"reason\":null,\"violation\":0},{\"instanceId\":\"max_consecutive_working_days\",\"locations\":[],\"penalty\":null,\"reason\":null,\"violation\":0},{\"instanceId\":\"max_shifts_per_week\",\"locations\":[],\"penalty\":null,\"reason\":null,\"violation\":0},{\"instanceId\":\"honor_requests\",\"locations\":[{\"amount\":1,\"path\":\"/input/requests/1\"}],\"penalty\":1,\"reason\":null,\"violation\":1}]"
+      ]
+    }
+  }
+}

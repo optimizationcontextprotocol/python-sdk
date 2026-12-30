@@ -1,0 +1,597 @@
+{
+  "kind": "ProblemDefinition",
+  "id": "com.example/bin-packing",
+  "version": "0.1.0",
+  "title": "One-dimensional bin packing with identical bins",
+  "lock": {
+    "path": "lock.json",
+    "digest": {
+      "sha256": "4a06799f183c5b6cc8d1a004890bab6146b39ff5d6e133ed541b7c82b13c9b1b"
+    }
+  },
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "com.example/bin-packing 0.1.0 input",
+    "type": "object",
+    "properties": {
+      "binCapacity": {
+        "type": "number",
+        "exclusiveMinimum": 0
+      },
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$"
+            },
+            "weight": {
+              "type": "number",
+              "minimum": 0
+            },
+            "vendorData": {
+              "$ref": "https://optimizationcontextprotocol.io/schemas/draft/core.json#/$defs/VendorData"
+            },
+            "unpackedPenalty": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "id",
+            "weight"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "vendorData": {
+        "$ref": "https://optimizationcontextprotocol.io/schemas/draft/core.json#/$defs/VendorData"
+      },
+      "currency": {
+        "type": "string",
+        "pattern": "^[A-Z]{3}$"
+      }
+    },
+    "required": [
+      "binCapacity",
+      "items"
+    ],
+    "additionalProperties": false
+  },
+  "solutionSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "com.example/bin-packing 0.1.0 solution",
+    "type": "object",
+    "properties": {
+      "bins": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "items": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$"
+              }
+            }
+          },
+          "required": [
+            "items"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "bins"
+    ],
+    "additionalProperties": false
+  },
+  "inputFields": [
+    {
+      "path": "/binCapacity",
+      "description": "The most weight one bin holds. Every bin is the same; bins are unlimited in number unless max_bins is selected.",
+      "unit": "kg",
+      "presence": "required",
+      "requiredBy": [],
+      "requiredWhenSoft": [],
+      "whenAbsent": null,
+      "whenEmpty": null
+    },
+    {
+      "path": "/items",
+      "description": "The items to pack.",
+      "unit": null,
+      "presence": "required",
+      "requiredBy": [],
+      "requiredWhenSoft": [],
+      "whenAbsent": null,
+      "whenEmpty": "Nothing to pack: the solution has no bins."
+    },
+    {
+      "path": "/items/-/id",
+      "description": "The item's ID, unique among items.",
+      "unit": null,
+      "presence": "required",
+      "requiredBy": [],
+      "requiredWhenSoft": [],
+      "whenAbsent": null,
+      "whenEmpty": null
+    },
+    {
+      "path": "/items/-/weight",
+      "description": "The weight the item adds to its bin's load.",
+      "unit": "kg",
+      "presence": "required",
+      "requiredBy": [],
+      "requiredWhenSoft": [],
+      "whenAbsent": null,
+      "whenEmpty": null
+    },
+    {
+      "path": "/currency",
+      "description": "The ISO 4217 code of the currency that unpacked-item penalties are in.",
+      "unit": null,
+      "presence": "optional",
+      "requiredBy": [],
+      "requiredWhenSoft": [],
+      "whenAbsent": "The penalties are in one unnamed unit, the same for every item.",
+      "whenEmpty": null
+    },
+    {
+      "path": "/items/-/unpackedPenalty",
+      "description": "What leaving the item out of every bin costs.",
+      "unit": {
+        "fromInput": "/currency"
+      },
+      "presence": "optional",
+      "requiredBy": [],
+      "requiredWhenSoft": [
+        "all_items_packed"
+      ],
+      "whenAbsent": "0: leaving the item unpacked costs nothing. A soft all_items_packed requires a penalty on every item.",
+      "whenEmpty": null
+    }
+  ],
+  "solutionFields": [
+    {
+      "path": "/bins/-/items",
+      "description": "The IDs of the items packed in the bin. A bin with no items is not used and is not listed; the order of bins and of items carries no meaning.",
+      "unit": null
+    }
+  ],
+  "issueCodes": [],
+  "rules": [
+    {
+      "id": "known_ids_only",
+      "kind": "validity",
+      "fields": [],
+      "description": "Bins name only items in the input."
+    },
+    {
+      "id": "each_item_at_most_once",
+      "kind": "validity",
+      "fields": [],
+      "description": "An item is in at most one bin, once. An item in no bin is unpacked, which the constraint all_items_packed measures."
+    }
+  ],
+  "metrics": [
+    {
+      "id": "bins_used",
+      "unit": "1",
+      "description": "The number of bins in the solution.",
+      "tolerance": {
+        "relative": 0,
+        "absolute": 0
+      },
+      "definedBy": {
+        "kind": "base",
+        "id": "com.example/bin-packing",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "id": "packed_weight",
+      "unit": "kg",
+      "description": "The sum of the weights of the items in some bin.",
+      "definedBy": {
+        "kind": "base",
+        "id": "com.example/bin-packing",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "id": "max_bin_load",
+      "unit": "kg",
+      "description": "The largest load of any bin, the sum of its items' weights; 0 when there are no bins.",
+      "definedBy": {
+        "kind": "base",
+        "id": "com.example/bin-packing",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "id": "unpacked_items",
+      "unit": "1",
+      "description": "The number of items in no bin.",
+      "tolerance": {
+        "relative": 0,
+        "absolute": 0
+      },
+      "definedBy": {
+        "kind": "base",
+        "id": "com.example/bin-packing",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "id": "unpacked_penalty",
+      "unit": {
+        "fromInput": "/currency"
+      },
+      "description": "The sum of the unpacked items' penalties; an absent penalty counts 0.",
+      "definedBy": {
+        "kind": "constraint",
+        "id": "all_items_packed",
+        "version": "0.1.0"
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "id": "minimize_bins_used",
+      "metric": "bins_used",
+      "direction": "minimize",
+      "parametersSchema": {
+        "type": "object",
+        "properties": {
+          "scale": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "default": 1
+          }
+        },
+        "additionalProperties": false
+      },
+      "parameterFields": [
+        {
+          "name": "scale",
+          "unit": "1",
+          "whenAbsent": null,
+          "description": "What the combined objective divides the number of bins by. Recommended when both objectives are selected: the value of a plan the client already has."
+        }
+      ],
+      "definedBy": {
+        "kind": "objective",
+        "id": "minimize_bins_used",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "id": "maximize_packed_weight",
+      "metric": "packed_weight",
+      "direction": "maximize",
+      "parametersSchema": {
+        "type": "object",
+        "properties": {
+          "scale": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "default": 1
+          }
+        },
+        "additionalProperties": false
+      },
+      "parameterFields": [
+        {
+          "name": "scale",
+          "unit": "kg",
+          "whenAbsent": null,
+          "description": "What the combined objective divides the packed weight by. Recommended when both objectives are selected: the value of a plan the client already has."
+        }
+      ],
+      "definedBy": {
+        "kind": "objective",
+        "id": "maximize_packed_weight",
+        "version": "0.1.0"
+      }
+    }
+  ],
+  "constraints": [
+    {
+      "id": "bin_capacity",
+      "description": "Each bin's load, the sum of its items' weights, is at most binCapacity. The violation is the sum of the excess over the bins that exceed it by more than satisfiedWithin.",
+      "unit": "kg",
+      "parametersSchema": {
+        "type": "object",
+        "maxProperties": 0
+      },
+      "parameterFields": [],
+      "location": "A bin over capacity, with the excess.",
+      "penalty": null,
+      "satisfiedWithin": 1e-09,
+      "definedBy": {
+        "kind": "constraint",
+        "id": "bin_capacity",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "id": "all_items_packed",
+      "description": "Every item is in a bin. The violation is the number of items in no bin.",
+      "unit": "1",
+      "penaltyUnit": {
+        "fromInput": "/currency"
+      },
+      "tolerance": {
+        "relative": 0,
+        "absolute": 0
+      },
+      "parametersSchema": {
+        "type": "object",
+        "maxProperties": 0
+      },
+      "parameterFields": [],
+      "location": "An unpacked item, at its item in the input, with amount 1.",
+      "penalty": "The sum of the unpacked items' unpackedPenalty, in the input's currency.",
+      "satisfiedWithin": 0,
+      "definedBy": {
+        "kind": "constraint",
+        "id": "all_items_packed",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "id": "max_bins",
+      "description": "The solution uses at most `limit` bins. The violation is the number of bins over the limit.",
+      "unit": "1",
+      "tolerance": {
+        "relative": 0,
+        "absolute": 0
+      },
+      "parametersSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "limit"
+        ],
+        "additionalProperties": false
+      },
+      "parameterFields": [
+        {
+          "name": "limit",
+          "unit": "1",
+          "whenAbsent": null,
+          "description": "The most bins the solution may use. Required: there is no default."
+        }
+      ],
+      "location": "The plan as a whole: the list of bins, /solution/bins, with the number of bins over the limit.",
+      "penalty": null,
+      "satisfiedWithin": 0,
+      "definedBy": {
+        "kind": "constraint",
+        "id": "max_bins",
+        "version": "0.1.0"
+      }
+    }
+  ],
+  "combinedObjective": {
+    "form": "weighted_sum",
+    "value": "number",
+    "description": "The sum over selected objectives of weight times value divided by scale, negated for maximize_packed_weight, plus the sum over soft instances of weight times penalty."
+  },
+  "combinedObjectiveForms": [
+    {
+      "form": "weighted_sum",
+      "value": "number",
+      "description": "The sum over selected objectives of weight times value divided by scale, negated for maximize_packed_weight, plus the sum over soft instances of weight times penalty."
+    },
+    {
+      "form": "lexicographic",
+      "value": "ordered_list",
+      "description": "Core's ranked form, for a selection that gives its objectives and soft instances ranks, a lower rank counting first. An objective's value is rounded down to its bucket, floor(value / resolution) times the resolution, a value within Core's numeric tolerance of a bucket edge counting as on that edge; then negated when maximized; its term is its weight times that, divided by its scale. A soft instance's term is its weight times its penalty. The value lists each rank's sum of terms, one item per rank used, the lowest rank first, compared item by item."
+    }
+  ],
+  "vendorData": [],
+  "openEnums": [],
+  "evaluator": {
+    "path": "evaluator.py",
+    "digest": {
+      "sha256": "63c614b92ac727b8bea0946a768bb22d436b34f22d3d8c3db2957b7b7e5f8d61"
+    },
+    "command": [
+      "python3",
+      "evaluator.py"
+    ]
+  },
+  "cases": [
+    {
+      "path": "cases/bin-over-capacity.json",
+      "digest": {
+        "sha256": "70a451d2cc67a092dec6ccadcd5d3e16bbc1177e16669f7b712d7c3b7d0dc05e"
+      },
+      "layer": "problem_definition_evaluation"
+    },
+    {
+      "path": "cases/bins-counted.json",
+      "digest": {
+        "sha256": "8aadb332251ef98528784ac7e4faea39a91caf64af393a99dd76f756bbd4110f"
+      },
+      "layer": "problem_definition_evaluation"
+    },
+    {
+      "path": "cases/currency-absent.json",
+      "digest": {
+        "sha256": "e136ee3a82a5b7ac6f87cdd1960178e12ae699a7ee353702ed4365f0afdcfd7f"
+      },
+      "layer": "problem_definition_evaluation"
+    },
+    {
+      "path": "cases/duplicate-item-id.json",
+      "digest": {
+        "sha256": "60f4e0986db89f096b73481088132a15567b21e819fc7d541f4bf0977d38d8f4"
+      },
+      "layer": "problem_definition_input"
+    },
+    {
+      "path": "cases/every-constraint-hard.json",
+      "digest": {
+        "sha256": "4908b5a920dbdfee022fa3c4ca6ab007bf48832d995056f9f30c2a6254a386d1"
+      },
+      "layer": "problem_definition_evaluation"
+    },
+    {
+      "path": "cases/input-breaks-schema.json",
+      "digest": {
+        "sha256": "0227d847ab0ee5650f257c19382c7ec6b6ab9c3666037fb0c33f59311e3ff769"
+      },
+      "layer": "problem_definition_input"
+    },
+    {
+      "path": "cases/item-packed-twice.json",
+      "digest": {
+        "sha256": "67bc59495147c4ec0ceab28127dfaa2dd3e892ef6974b2a7902ad1212533fbf1"
+      },
+      "layer": "problem_definition_evaluation"
+    },
+    {
+      "path": "cases/items-unpacked-hard.json",
+      "digest": {
+        "sha256": "e9f7101e086429f74ee753385f877f930354d42bf079ce580f58f2a06bcc2e44"
+      },
+      "layer": "problem_definition_evaluation"
+    },
+    {
+      "path": "cases/items-unpacked-soft.json",
+      "digest": {
+        "sha256": "f3df243d6cd17da0cabcc16711dd24c4bc19bd4638cecee584c40173110acda9"
+      },
+      "layer": "problem_definition_evaluation"
+    },
+    {
+      "path": "cases/items-unpacked.json",
+      "digest": {
+        "sha256": "4f93fcec20bf5d163a5c27ad47aa85feb05078c25e6529f69c7a4bd32e7cd5c0"
+      },
+      "layer": "problem_definition_evaluation"
+    },
+    {
+      "path": "cases/max-bins-exceeded.json",
+      "digest": {
+        "sha256": "c38e31b913c5d4b47a9a2bf3a54f552bde638619a7b8678399c7199d3882468c"
+      },
+      "layer": "problem_definition_evaluation"
+    },
+    {
+      "path": "cases/max-bins-without-limit.json",
+      "digest": {
+        "sha256": "5dbbeff8626b0a90882f659fa22ee1d26a811d6594513d0dfd6d661f1d0e405b"
+      },
+      "layer": "problem_definition_input"
+    },
+    {
+      "path": "cases/no-items.json",
+      "digest": {
+        "sha256": "2c5cf13ea0c1d8419c1a73e855d35c5874384b8b7c4a876981c2a89ad42d8eac"
+      },
+      "layer": "problem_definition_evaluation"
+    },
+    {
+      "path": "cases/nothing-to-pack.json",
+      "digest": {
+        "sha256": "bab4e5364b0a9eb6b7f62f7b91a3130be61cb5105fb11cac2f44102226762d29"
+      },
+      "layer": "problem_definition_evaluation"
+    },
+    {
+      "path": "cases/penalty-absent.json",
+      "digest": {
+        "sha256": "db6bbaa9643f4b85bf9988411e31f89b884243bb0fbb939b52350e07d6f0ebc1"
+      },
+      "layer": "problem_definition_evaluation"
+    },
+    {
+      "path": "cases/penalty-missing-when-soft.json",
+      "digest": {
+        "sha256": "876f556fb02e4526a8d0880a1531d3842c5a0494449a8cced18711a7177f0e0f"
+      },
+      "layer": "problem_definition_input"
+    },
+    {
+      "path": "cases/ranked.json",
+      "digest": {
+        "sha256": "988e0880c2ecf33797007fe822222c946d4216e416ab0cc28f63365b060f7cf9"
+      },
+      "layer": "problem_definition_evaluation"
+    },
+    {
+      "path": "cases/scale-not-positive.json",
+      "digest": {
+        "sha256": "f2d61a205cc7a4734090c4175892bac07e023ff7b83d4e5e16ebdc32a398a745"
+      },
+      "layer": "problem_definition_input"
+    },
+    {
+      "path": "cases/soft-penalties.json",
+      "digest": {
+        "sha256": "2e6cff81608be39c5de9d818ffa1dda6db1256f8b4bb79450555d6eddf8bad5a"
+      },
+      "layer": "problem_definition_evaluation"
+    },
+    {
+      "path": "cases/too-many-bins.json",
+      "digest": {
+        "sha256": "d306a6fc5c9717abf589c1ad7d26ca63e7b84b10b8ba3b686a3a1d368df8a77f"
+      },
+      "layer": "problem_definition_evaluation"
+    },
+    {
+      "path": "cases/two-bins.json",
+      "digest": {
+        "sha256": "09d4854c02cb447802014536cfa7d6bd754e234f568da5a0ae2b0779c104df0b"
+      },
+      "layer": "problem_definition_evaluation"
+    },
+    {
+      "path": "cases/unknown-item.json",
+      "digest": {
+        "sha256": "c5208d6e48a2ef38a906e4cc1427fe1113b153b7814f48a12cf4ec31c148efb2"
+      },
+      "layer": "problem_definition_evaluation"
+    },
+    {
+      "path": "cases/unsupported-selection.json",
+      "digest": {
+        "sha256": "843bfdebb46157c11a413b3b2ea1cb19e8e99db730f3c15f3777312a8e9fc75f"
+      },
+      "layer": "problem_definition_input"
+    },
+    {
+      "path": "cases/valid-input.json",
+      "digest": {
+        "sha256": "26419356d97cb92839269b78dd5aa048c8458d16e7e3f4d47f35c5f5831a62af"
+      },
+      "layer": "problem_definition_input"
+    },
+    {
+      "path": "cases/weight-packed.json",
+      "digest": {
+        "sha256": "3fc1ab0fae9317064291ddcd0cea1c9f7f7cd24238cfb69093125d5022c21fc3"
+      },
+      "layer": "problem_definition_evaluation"
+    }
+  ],
+  "tolerance": {
+    "relative": 1e-09,
+    "absolute": 1e-06
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "kind": "PackageCaseFile",
+  "name": "item-packed-twice",
+  "layer": "problem_definition_evaluation",
+  "source": "Item a in two bins",
+  "request": {
+    "input": {
+      "binCapacity": 10,
+      "items": [
+        {
+          "id": "a",
+          "weight": 6
+        },
+        {
+          "id": "b",
+          "weight": 5
+        },
+        {
+          "id": "c",
+          "weight": 4
+        },
+        {
+          "id": "d",
+          "weight": 3
+        }
+      ]
+    },
+    "objectives": [],
+    "constraints": [],
+    "solution": {
+      "bins": [
+        {
+          "items": [
+            "a",
+            "c"
+          ]
+        },
+        {
+          "items": [
+            "a",
+            "b"
+          ]
+        }
+      ]
+    }
+  },
+  "expected": {
+    "valid": false,
+    "metrics": [],
+    "constraints": [],
+    "issues": [
+      {
+        "code": "RULE_BROKEN",
+        "path": "/solution/bins/1/items/0",
+        "message": "see path",
+        "rule": "each_item_at_most_once"
+      }
+    ]
+  }
+}

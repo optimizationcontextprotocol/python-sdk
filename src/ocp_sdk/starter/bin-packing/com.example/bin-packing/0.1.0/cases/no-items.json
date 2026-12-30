@@ -1,0 +1,55 @@
+{
+  "kind": "ProblemDefinitionCaseFile",
+  "name": "no-items",
+  "layer": "problem_definition_evaluation",
+  "source": "Nothing to pack: no bins",
+  "package": {
+    "kind": "base",
+    "id": "com.example/bin-packing",
+    "version": "0.1.0"
+  },
+  "request": {
+    "input": {
+      "binCapacity": 10,
+      "items": []
+    },
+    "objectives": [],
+    "constraints": [],
+    "solution": {
+      "bins": []
+    }
+  },
+  "expected": {
+    "valid": true,
+    "combinedObjective": 0.0,
+    "metrics": [
+      {
+        "id": "bins_used",
+        "value": 0,
+        "reason": null
+      },
+      {
+        "id": "packed_weight",
+        "value": 0,
+        "reason": null
+      },
+      {
+        "id": "max_bin_load",
+        "value": 0,
+        "reason": null
+      },
+      {
+        "id": "unpacked_items",
+        "value": 0,
+        "reason": null
+      },
+      {
+        "id": "unpacked_penalty",
+        "value": 0,
+        "reason": null
+      }
+    ],
+    "constraints": [],
+    "issues": []
+  }
+}

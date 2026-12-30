@@ -1,0 +1,52 @@
+{
+  "schema": [
+    ["description", "Note", true],
+    ["examples", [{ "a": 1 }], true],
+    ["$comment", "Note", true],
+    ["$id", "https://example.org/v2", false],
+    ["minimum", 2, false],
+    ["properties", { "examples": { "type": "number" } }, false],
+    ["$defs", { "description": { "type": "number" } }, false]
+  ],
+  "literals": [
+    ["const", { "description": "A" }, { "description": "B" }],
+    ["enum", [{ "examples": [1] }], [{ "examples": [2] }]],
+    ["default", { "title": "A" }, { "title": "B" }]
+  ],
+  "caret": [
+    ["^0.3.0", "0.3.0", true],
+    ["^0.3.0", "0.3.9", true],
+    ["^0.3.0", "0.4.0", false],
+    ["^0.3.1", "0.3.0", false],
+    ["^1.2.0", "1.9.0", true],
+    ["^1.2.0", "2.0.0", false],
+    ["^0.0.3", "0.0.3", true],
+    ["^0.0.3", "0.0.4", false],
+    ["^0.0.3", "0.1.0", false],
+    ["0.3.0", "0.3.0", true],
+    ["0.3.0", "0.3.1", false],
+    ["^0.3.0", "0.3.0-beta.1", false],
+    ["^0.3.0", "0.3.1-beta.1", false],
+    ["^0.3.0-beta.1", "0.3.0-beta.1", true],
+    ["^0.3.0-beta.2", "0.3.0-beta.10", true],
+    ["^0.3.0-beta.2", "0.3.0-beta.1", false],
+    ["^0.3.0-beta.1", "0.3.0-rc.1", true],
+    ["^0.3.0-beta.1", "0.3.0", true],
+    ["^0.3.0-beta.1", "0.3.1", true],
+    ["^0.3.0-beta.1", "0.3.1-beta.1", false],
+    ["^0.3.0-beta.1", "0.4.0-beta.1", false],
+    ["^1.0.0", "2.0.0-beta.1", false],
+    ["0.3.0-beta.1", "0.3.0-beta.1", true],
+    ["0.3.0-beta.1", "0.3.0", false]
+  ],
+  "locks": [
+    ["base", false, false],
+    ["assembler", false, false],
+    ["constraints", false, false],
+    ["objectives", false, false],
+    ["constraints", true, true],
+    ["objectives", true, true],
+    ["base", true, true],
+    ["assembler", true, true]
+  ]
+}

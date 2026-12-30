@@ -1,0 +1,52 @@
+[project]
+name = "ocp-sdk"
+version = "0.1.0"
+description = "Python SDK for the Optimization Context Protocol (OCP): build OCP servers around a solver, and call them"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.12"
+dependencies = [
+    "jsonschema>=4.25,<5",
+]
+
+[project.urls]
+Repository = "https://github.com/optimizationcontextprotocol/python-sdk"
+Issues = "https://github.com/optimizationcontextprotocol/python-sdk/issues"
+
+[project.scripts]
+ocp-definition = "ocp_sdk.commands:_definition"
+ocp-call = "ocp_sdk.commands:_call"
+
+[project.optional-dependencies]
+# The MCP binding (ocp_sdk.mcp_binding), on the official MCP Python SDK.
+mcp = ["mcp>=2.3,<3"]
+
+[dependency-groups]
+dev = [
+    "mcp>=2.3,<3",
+    "pytest==8.4.2",
+    "ruff==0.14.5",
+]
+
+[build-system]
+requires = ["uv_build>=0.9,<0.14"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-markers"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+# The definition packages are vendored copies of the specification's files (scripts/sync_spec.py).
+extend-exclude = [
+    "examples/routing_vehicles/routing.vehicles",
+    "tests/data",
+    "src/ocp_sdk/starter",
+    "src/ocp_sdk/spec",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]

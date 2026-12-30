@@ -1,0 +1,113 @@
+{
+  "kind": "ConstraintPackage",
+  "id": "com.example/max_hours_per_week",
+  "version": "0.1.0",
+  "base": {
+    "id": "scheduling.shifts",
+    "version": "^0.3.0"
+  },
+  "description": "No employee works more hours in a week than their limit: the number under the employee's vendor data key `com.example/maxWeeklyHours` when present, else `hours`. Weeks are seven-date blocks from the horizon's start; a shift counts in the block of its date; history does not count. The violation is the sum over employees and weeks of the hours over the limit.",
+  "unit": "h",
+  "parametersSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "hours"
+    ],
+    "properties": {
+      "hours": {
+        "type": "number",
+        "minimum": 0
+      },
+      "employees": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "default": []
+      }
+    }
+  },
+  "parameterFields": [
+    {
+      "name": "hours",
+      "description": "The limit for an employee with no limit of their own in vendor data.",
+      "unit": "h",
+      "whenAbsent": null
+    },
+    {
+      "name": "employees",
+      "description": "The employees the instance applies to, by ID. Empty: every employee.",
+      "unit": null,
+      "whenAbsent": null
+    }
+  ],
+  "location": "An employee's week over the limit: the employee's row, with the week's first and last dates as detail.",
+  "locationDetailSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "from",
+      "to"
+    ],
+    "properties": {
+      "from": {
+        "type": "string",
+        "format": "date"
+      },
+      "to": {
+        "type": "string",
+        "format": "date"
+      }
+    }
+  },
+  "penalty": null,
+  "satisfiedWithin": 0,
+  "input": {
+    "fields": [],
+    "vendorData": [
+      {
+        "key": "com.example/maxWeeklyHours",
+        "at": "/employees/-",
+        "definition": "The most hours this employee works in one week, for com.example/max_hours_per_week.",
+        "schema": {
+          "type": "number",
+          "minimum": 0
+        },
+        "requiredWhenRead": false
+      }
+    ],
+    "requires": [],
+    "requiresWhenSoft": []
+  },
+  "inputFields": [],
+  "issueCodes": [],
+  "metrics": [],
+  "module": {
+    "path": "measure.py",
+    "digest": {
+      "sha256": "cd365a197019521b7fa200ff231f3f01cd927ad9b773226ac207222990ee593a"
+    },
+    "runtime": "python3-stdlib"
+  },
+  "cases": [
+    {
+      "path": "cases/hours-over-limit.json",
+      "digest": {
+        "sha256": "79bc1dc47cd890272e3b856ae56c5a12573fd224699a8d2c341de1761b16de22"
+      },
+      "layer": "problem_definition_evaluation"
+    },
+    {
+      "path": "cases/limit-not-a-number.json",
+      "digest": {
+        "sha256": "fb8bb6f57653cd39bde43ad577a579a2d969b86d626268edb203ec4c006734db"
+      },
+      "layer": "problem_definition_input"
+    }
+  ],
+  "extensions": {}
+}

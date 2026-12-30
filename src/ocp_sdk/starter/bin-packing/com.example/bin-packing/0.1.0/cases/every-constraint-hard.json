@@ -1,0 +1,144 @@
+{
+  "kind": "ProblemDefinitionCaseFile",
+  "name": "every-constraint-hard",
+  "layer": "problem_definition_evaluation",
+  "source": "Two bins, every item packed, every constraint hard: the combined objective is the number of bins",
+  "package": {
+    "kind": "lock",
+    "id": "com.example/bin-packing",
+    "version": "0.1.0"
+  },
+  "request": {
+    "input": {
+      "binCapacity": 10,
+      "currency": "EUR",
+      "items": [
+        {
+          "id": "a",
+          "weight": 6,
+          "unpackedPenalty": 5
+        },
+        {
+          "id": "b",
+          "weight": 5,
+          "unpackedPenalty": 5
+        },
+        {
+          "id": "c",
+          "weight": 4,
+          "unpackedPenalty": 3
+        },
+        {
+          "id": "d",
+          "weight": 3,
+          "unpackedPenalty": 2
+        }
+      ]
+    },
+    "objectives": [
+      {
+        "id": "minimize_bins_used",
+        "weight": 1,
+        "parameters": {
+          "scale": 1
+        }
+      }
+    ],
+    "constraints": [
+      {
+        "id": "bin_capacity",
+        "instanceId": "bin_capacity",
+        "hardness": "hard",
+        "weight": null,
+        "parameters": {}
+      },
+      {
+        "id": "all_items_packed",
+        "instanceId": "all_items_packed",
+        "hardness": "hard",
+        "weight": null,
+        "parameters": {}
+      },
+      {
+        "id": "max_bins",
+        "instanceId": "max_bins",
+        "hardness": "hard",
+        "weight": null,
+        "parameters": {
+          "limit": 2
+        }
+      }
+    ],
+    "solution": {
+      "bins": [
+        {
+          "items": [
+            "a",
+            "c"
+          ]
+        },
+        {
+          "items": [
+            "b",
+            "d"
+          ]
+        }
+      ]
+    }
+  },
+  "expected": {
+    "valid": true,
+    "combinedObjective": 2,
+    "metrics": [
+      {
+        "id": "bins_used",
+        "value": 2,
+        "reason": null
+      },
+      {
+        "id": "packed_weight",
+        "value": 18,
+        "reason": null
+      },
+      {
+        "id": "max_bin_load",
+        "value": 10,
+        "reason": null
+      },
+      {
+        "id": "unpacked_items",
+        "value": 0,
+        "reason": null
+      },
+      {
+        "id": "unpacked_penalty",
+        "value": 0,
+        "reason": null
+      }
+    ],
+    "constraints": [
+      {
+        "instanceId": "bin_capacity",
+        "violation": 0,
+        "penalty": null,
+        "locations": [],
+        "reason": null
+      },
+      {
+        "instanceId": "all_items_packed",
+        "violation": 0,
+        "penalty": null,
+        "locations": [],
+        "reason": null
+      },
+      {
+        "instanceId": "max_bins",
+        "violation": 0,
+        "penalty": null,
+        "locations": [],
+        "reason": null
+      }
+    ],
+    "issues": []
+  }
+}

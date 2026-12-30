@@ -1,0 +1,57 @@
+{
+  "kind": "ObjectivePackage",
+  "id": "minimize_bins_used",
+  "version": "0.1.0",
+  "base": {
+    "id": "com.example/bin-packing",
+    "version": "^0.1.0"
+  },
+  "metric": "bins_used",
+  "direction": "minimize",
+  "parametersSchema": {
+    "type": "object",
+    "properties": {
+      "scale": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "default": 1
+      }
+    },
+    "additionalProperties": false
+  },
+  "parameterFields": [
+    {
+      "name": "scale",
+      "unit": "1",
+      "whenAbsent": null,
+      "description": "What the combined objective divides the number of bins by. Recommended when both objectives are selected: the value of a plan the client already has."
+    }
+  ],
+  "input": {
+    "fields": [],
+    "vendorData": [],
+    "requires": [],
+    "requiresWhenSoft": []
+  },
+  "inputFields": [],
+  "issueCodes": [],
+  "metrics": [],
+  "module": null,
+  "cases": [
+    {
+      "path": "cases/bins-counted.json",
+      "digest": {
+        "sha256": "bea7060b3a3e48b584eb287f32b09ba3ee86ae60987c1c90f98ef5728134c893"
+      },
+      "layer": "problem_definition_evaluation"
+    },
+    {
+      "path": "cases/scale-not-positive.json",
+      "digest": {
+        "sha256": "d66caa7688bffdf86459c731d4d0fcde1fb4427ca589e024357e1ad0c49d31f6"
+      },
+      "layer": "problem_definition_input"
+    }
+  ],
+  "extensions": {}
+}
