@@ -389,7 +389,8 @@ for line in sys.stdin:
         result = json.dumps({"protocolVersion": version, "capabilities": {"tools": {}}, "serverInfo": info})
     elif sent.get("method") == "tools/call":
         print("a stray line, which is not the answer", flush=True)
-        message = '{"kind":"Failure","value":' + sys.argv[1] + "}"
+        value = open(sys.argv[1], encoding="utf-8").read()
+        message = '{"kind":"Failure","value":' + value + "}"
         content = json.dumps([{"type": "text", "text": message}])
         result = '{"isError":true,"structuredContent":' + message + ',"content":' + content + "}"
     elif "id" in sent:  # a method this server does not have
@@ -411,7 +412,9 @@ def test_an_answer_no_message_can_carry_ends_the_call_at_once(tmp_path, value):
     """The mcp library drops a line it cannot read: the call must not wait for its answer until the time limit."""
     script = tmp_path / "server.py"
     script.write_text(UNREADABLE)
-    with McpTransport([sys.executable, str(script), value]) as transport:
+    answer = tmp_path / "value.txt"  # a file: Windows limits a command line to 32,767 characters
+    answer.write_text(value, encoding="utf-8")
+    with McpTransport([sys.executable, str(script), str(answer)]) as transport:
         started = time.monotonic()
         with pytest.raises(ResponseMismatch):
             Client(transport).get_capability()
