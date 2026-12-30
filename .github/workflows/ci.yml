@@ -2,7 +2,7 @@ name: ci
 
 on:
   pull_request:
-  workflow_dispatch: # by hand, as before a release: also on Windows and macOS
+  workflow_dispatch:
   push:
     branches: [main, draft]
 
@@ -24,16 +24,17 @@ jobs:
       - run: uv run ruff format --check
 
   test:
-    # Definition authors and reviewers run the SDK's commands on Windows and macOS as well as Linux; those two run when
-    # the workflow is started by hand. Windows runners
-    # check out with core.autocrlf=true, so a file that loses its LF line endings fails the digest tests here.
+    # Definition authors and reviewers run the SDK's commands on Windows and macOS as well as Linux. A pull request runs
+    # on Linux; a push to main and a run started by hand cover all three, and a release needs that push's run to pass
+    # (publish.yml). Windows runners check out with core.autocrlf=true, so a file that loses its LF line endings fails
+    # the digest tests here.
     name: tests (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
-        os: ${{ fromJSON(github.event_name == 'workflow_dispatch' && '["ubuntu-latest", "windows-latest", "macos-latest"]' || '["ubuntu-latest"]') }}
+        os: ${{ fromJSON(github.event_name == 'pull_request' && '["ubuntu-latest"]' || '["ubuntu-latest", "windows-latest", "macos-latest"]') }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
