@@ -63,10 +63,9 @@ principles behind them are in `DESIGN.md`.
   `ocp_sdk.extensions`; the SDK never imports an extension.
 - **Never edit vendored files.** Run `uv run python scripts/sync_spec.py ../specification`.
 - **License:** code is Apache-2.0, documentation CC-BY-4.0 (`LICENSE`, `NOTICE`). No per-file license headers.
-- **Which branch:** `main` is the last release and its fixes; `draft` is the next release. Before you edit, ask
-  whether a server and an app built on the last release would still work unchanged, with messages that look and mean
-  the same. Yes: `main`. No, or not sure: `draft`. Tell the maintainer the answer first. The specification's
-  `AGENTS.md` has the examples. Until the tag `2026-12-31` exists there, all work is on `main`.
+- **Which branch:** `main`, for fixes and new features alike; this SDK has its own version numbers. Before you edit,
+  ask: **does this need a protocol change that is not released yet?** Only then does it go to `draft`, which exists
+  only while support for the next protocol version is being built. Tell the maintainer the branch before you start.
 - **Git:** conventional commit messages, signed off (`git commit -s`).
 
 ## Checks before you say "done"
