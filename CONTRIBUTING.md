@@ -31,3 +31,15 @@ The [design notes](DESIGN.md) explain how the SDK separates solver behavior from
 The [repository guide](AGENTS.md) lists generated files. To refresh those files from a matching
 specification checkout, maintainers use `uv run python scripts/sync_spec.py "$OCP_SPEC_DIR"`.
 Review the generated diff and run the tests again.
+
+## Publishing a release
+
+The [publish workflow](https://github.com/optimizationcontextprotocol/python-sdk/actions/workflows/publish.yml)
+runs manually on `main`. Enter the exact version from `pyproject.toml`. Leave the publish option
+unchecked for a rehearsal. It builds the source archive and wheel, checks their metadata, and
+tests the installed CLI in a clean environment.
+
+For a release, wait for CI to pass on the same commit, then run the workflow with publishing
+enabled. Only the upload job can request a short-lived identity token. PyPI must trust
+`optimizationcontextprotocol/python-sdk`, workflow `publish.yml`, environment `pypi`.
+Verify the files on PyPI against the workflow summary and test a fresh installation.

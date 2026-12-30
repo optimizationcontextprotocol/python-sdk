@@ -6,9 +6,9 @@ problem, and can check the returned plan against its own copy of the problem def
 
 This SDK targets **OCP `2026-12-31`** and requires **Python 3.12 or newer**. The protocol date
 identifies the message format. The Python package has its own version, `0.1.0`.
-Install from source while the first package release is in preparation.
+The distribution name is `ocp-sdk` and the Python import is `ocp_sdk`.
 
-[Quickstart](#quickstart) · [SDK reference](docs/reference.md) · [Protocol preview](https://preview.optimizationcontextprotocol.io/specification/draft) · [Contributing](CONTRIBUTING.md)
+[Install](#install-in-your-own-project) · [Quickstart](#quickstart) · [SDK reference](https://github.com/optimizationcontextprotocol/python-sdk/blob/main/docs/reference.md) · [Protocol preview](https://preview.optimizationcontextprotocol.io/specification/draft) · [Contributing](https://github.com/optimizationcontextprotocol/python-sdk/blob/main/CONTRIBUTING.md)
 
 ## Quickstart
 
@@ -61,36 +61,38 @@ client again. When finished, stop the HTTP server with Ctrl+C in the first termi
 
 ## Install in your own project
 
-With an active Python environment, install the SDK from the repository. Choose one command.
+To install from source, run `python -m pip install ".[mcp]"` in a trusted clone of this repository.
+
+For a release available on [PyPI](https://pypi.org/project/ocp-sdk/), choose the base SDK for HTTP
+or include the optional MCP binding. Run one command in a Python 3.12+ environment.
 
 ```sh
 # Python client, server, CLI and HTTP binding
-python -m pip install "ocp-sdk @ git+https://github.com/optimizationcontextprotocol/python-sdk.git"
+python -m pip install "ocp-sdk==0.1.0"
 
 # Include MCP over stdio and Streamable HTTP
-python -m pip install "ocp-sdk[mcp] @ git+https://github.com/optimizationcontextprotocol/python-sdk.git"
+python -m pip install "ocp-sdk[mcp]==0.1.0"
 ```
 
-These commands follow the default branch. For reproducible deployments, append `@<commit>`
-to the Git URL using a reviewed commit. The Python import is `ocp_sdk`.
+For a reproducible deployment, use a reviewed commit or pin a published version.
 
 ## Build your own integration
 
 | I want to… | Start here |
 | --- | --- |
-| Connect a solver | [Write a server](docs/reference.md#write-a-server) and [read the routing example](examples/routing_vehicles/server.py) |
-| Choose objectives and constraints | [Call a server](docs/reference.md#call-a-server) |
-| Check a plan independently | [Verify a result](docs/reference.md#check-a-result-yourself) |
-| Create or reuse a problem definition | [Use the CLI](docs/reference.md#commands) |
-| Add optional behavior | [Extension hooks](docs/reference.md#extensions) |
+| Connect a solver | [Write a server](https://github.com/optimizationcontextprotocol/python-sdk/blob/main/docs/reference.md#write-a-server) and [read the routing example](https://github.com/optimizationcontextprotocol/python-sdk/blob/main/examples/routing_vehicles/server.py) |
+| Choose objectives and constraints | [Call a server](https://github.com/optimizationcontextprotocol/python-sdk/blob/main/docs/reference.md#call-a-server) |
+| Check a plan independently | [Verify a result](https://github.com/optimizationcontextprotocol/python-sdk/blob/main/docs/reference.md#check-a-result-yourself) |
+| Create or reuse a problem definition | [Use the CLI](https://github.com/optimizationcontextprotocol/python-sdk/blob/main/docs/reference.md#commands) |
+| Add optional behavior | [Extension hooks](https://github.com/optimizationcontextprotocol/python-sdk/blob/main/docs/reference.md#extensions) |
 
 A problem definition can include executable Python. Use trusted packages and verify their
 digests. The built-in HTTP server listens on loopback. Provide authentication, TLS and access
-controls before exposing it beyond your machine. See [security guidance](SECURITY.md).
+controls before exposing it beyond your machine. See [security guidance](https://github.com/optimizationcontextprotocol/python-sdk/blob/main/SECURITY.md).
 
 ## Project
 
-Read the [design](DESIGN.md), [specification feedback](SPEC_FEEDBACK.md) and
-[contributing guide](CONTRIBUTING.md). Code and specifications are licensed under Apache-2.0.
-Other documentation is licensed under CC BY 4.0. See [LICENSE](LICENSE), [NOTICE](NOTICE)
-and [credits](AUTHORS.md).
+Read the [design](https://github.com/optimizationcontextprotocol/python-sdk/blob/main/DESIGN.md), [specification feedback](https://github.com/optimizationcontextprotocol/python-sdk/blob/main/SPEC_FEEDBACK.md) and
+[contributing guide](https://github.com/optimizationcontextprotocol/python-sdk/blob/main/CONTRIBUTING.md). Code and specifications are licensed under Apache-2.0.
+Other documentation is licensed under CC BY 4.0. See [LICENSE](https://github.com/optimizationcontextprotocol/python-sdk/blob/main/LICENSE), [NOTICE](https://github.com/optimizationcontextprotocol/python-sdk/blob/main/NOTICE)
+and [credits](https://github.com/optimizationcontextprotocol/python-sdk/blob/main/AUTHORS.md).
