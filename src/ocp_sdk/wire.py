@@ -19,7 +19,7 @@ from typing import Any
 
 MAX_SAFE_INTEGER = 2**53 - 1
 MAX_DEPTH = 512
-"""How many arrays and objects a value of a message may be inside; the TypeScript SDK's limit too."""
+"""How many arrays and objects a value of a message may be inside."""
 TOO_DEEP = f"nesting deeper than {MAX_DEPTH} levels"
 
 

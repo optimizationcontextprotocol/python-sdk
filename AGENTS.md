@@ -41,6 +41,7 @@ principles behind them are in `DESIGN.md`.
 | `tests/data/spec/` | Copy of the bases, parts and locks of `routing.vehicles` and `scheduling.shifts` 0.3.0 (with their locks' combination cases), the example vendor part and the example lock `com.example/shifts-with-hours` | **no**: `scripts/sync_spec.py` |
 | `tests/data/definition_check_expected.json` | The reference checks' verdicts: `scripts/check-definitions.mjs` on every vendored package (`tests/test_definition_check_parity.py`), and `scripts/packages.py check` on `tests/data/spec/` after each change in `tests/part_mutations.py` (`tests/test_assembly.py`) | **no**: `scripts/sync_spec.py` |
 | `tests/part_mutations.py` | The changes to the bases, parts and locks both checks are run on | yes, then re-run `scripts/sync_spec.py` |
+| `CHANGELOG.md` | What each version of the package changes; its newest entry matches `pyproject.toml` | yes |
 | `SPEC_FEEDBACK.md` | Where the specification was unclear, and what the SDK does meanwhile | yes |
 | `DESIGN.md` | The principles and practices followed, each with its reason | yes |
 
@@ -58,7 +59,7 @@ principles behind them are in `DESIGN.md`.
   `Server.handle` and add only their own transport rules (HTTP's Host, Origin and size limits; MCP over HTTP's are
   the `mcp` library's).
 - **MCP stays optional.** Only `ocp_sdk.mcp_binding` imports `mcp`.
-- **Core only.** Each extension's code is its own package in its own `ext-` repository, importing this SDK through
+- **Core only.** Each extension's code is its own package, importing this SDK through
   `ocp_sdk.extensions`; the SDK never imports an extension.
 - **Never edit vendored files.** Run `uv run python scripts/sync_spec.py ../specification`.
 - **License:** code is Apache-2.0, documentation CC-BY-4.0 (`LICENSE`, `NOTICE`). No per-file license headers.

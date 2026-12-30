@@ -5,44 +5,52 @@ A server advertises which objectives and constraints it supports. A client selec
 problem, and can check the returned plan against its own copy of the problem definition.
 
 This SDK targets **OCP `2026-12-31`** and requires **Python 3.12 or newer**. The protocol date
-identifies the message format. The Python package has its own version, `0.1.0`.
+identifies the message format. The Python package has its own version, listed in the
+[changelog](https://github.com/optimizationcontextprotocol/python-sdk/blob/main/CHANGELOG.md).
 The distribution name is `ocp-sdk` and the Python import is `ocp_sdk`.
 
-[Install](#install-in-your-own-project) · [Quickstart](#quickstart) · [SDK reference](https://github.com/optimizationcontextprotocol/python-sdk/blob/main/docs/reference.md) · [Protocol preview](https://preview.optimizationcontextprotocol.io/specification/draft) · [Contributing](https://github.com/optimizationcontextprotocol/python-sdk/blob/main/CONTRIBUTING.md)
+[Quickstart](#quickstart) · [Install](#install-in-your-own-project) · [SDK reference](https://github.com/optimizationcontextprotocol/python-sdk/blob/main/docs/reference.md) · [Protocol preview](https://preview.optimizationcontextprotocol.io/specification/draft) · [Contributing](https://github.com/optimizationcontextprotocol/python-sdk/blob/main/CONTRIBUTING.md)
 
 ## Quickstart
 
-Try a small bin-packing problem with a local server and a client. You need Git and
-[uv](https://docs.astral.sh/uv/getting-started/installation/). The example includes the solver,
-definition and test cases. It needs no registry or external service.
+Try a small bin-packing problem with a local server and a client. You need Python 3.12 or newer.
+The package includes the example's solver, definition and test cases, so there is nothing to clone
+and no registry or external service to reach.
 
-### 1. Create and check the example
+### 1. Install the SDK
 
 ```sh
-git clone https://github.com/optimizationcontextprotocol/python-sdk.git
-cd python-sdk
-uv sync --locked --all-extras
-uv run --locked ocp-definition init packing-demo
-uv run --locked ocp-definition check packing-demo/com.example/bin-packing/0.1.0
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install ocp-sdk
 ```
 
-The first command after setup writes a starter project into `packing-demo/`.
-The check runs the definition's cases before you start the server.
-
-### 2. Start the HTTP server
+### 2. Create and check the example
 
 ```sh
-uv run --locked python packing-demo/server.py --http 8765
+ocp-definition init packing-demo
+ocp-definition check packing-demo/com.example/bin-packing/0.1.0
 ```
 
-Leave this terminal open. The server listens on `127.0.0.1`.
+The first command writes a starter project into `packing-demo/`. The check runs the definition's
+cases before you start the server. The `0.1.0` in the path is the example definition's own version.
 
-### 3. Solve and verify a plan
-
-In a second terminal, change to the cloned `python-sdk` directory and run the client.
+### 3. Start the HTTP server
 
 ```sh
-uv run --locked python packing-demo/client.py http://127.0.0.1:8765 packing-demo/bin-packing
+python packing-demo/server.py --http 8765
+```
+
+Leave this terminal open. The server listens on `127.0.0.1`. If port 8765 is taken, choose another
+here and in the next step.
+
+### 4. Solve and verify a plan
+
+In a second terminal, change to the same folder, activate the environment again and run the client.
+
+```sh
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+python packing-demo/client.py http://127.0.0.1:8765 packing-demo/bin-packing
 ```
 
 Look for `feasible 43.0` and `every number confirmed`. One item weighs 12 and each bin holds 10.
@@ -50,31 +58,32 @@ The client makes packing every item a **soft constraint**, so the solver can lea
 and pay a penalty. The three bins contribute 3 to the score. The unpacked item contributes
 4 × 10 = 40. The client recomputes the score and violations with the reference evaluator.
 
-To inspect the same example over MCP, launch it as a local stdio process.
-
-```sh
-uv run --locked ocp-call --mcp "python packing-demo/server.py" capability
-```
-
 Try changing the item weights or the selection in `packing-demo/client.py` and running the
 client again. When finished, stop the HTTP server with Ctrl+C in the first terminal.
 
-## Install in your own project
+### Use MCP
 
-To install from source, run `python -m pip install ".[mcp]"` in a trusted clone of this repository.
-
-For a release available on [PyPI](https://pypi.org/project/ocp-sdk/), choose the base SDK for HTTP
-or include the optional MCP binding. Run one command in a Python 3.12+ environment.
+MCP needs the optional `mcp` extra. This starts the same example as a local process and calls it
+over stdio.
 
 ```sh
-# Python client, server, CLI and HTTP binding
-python -m pip install "ocp-sdk==0.1.0"
-
-# Include MCP over stdio and Streamable HTTP
-python -m pip install "ocp-sdk[mcp]==0.1.0"
+pip install "ocp-sdk[mcp]"
+ocp-call --mcp "python packing-demo/server.py" capability
 ```
 
-For a reproducible deployment, use a reviewed commit or pin a published version.
+## Install in your own project
+
+The base package on [PyPI](https://pypi.org/project/ocp-sdk/) has the client, the server, the
+commands and the HTTP binding. The `mcp` extra adds MCP over stdio and Streamable HTTP.
+
+```sh
+pip install ocp-sdk
+pip install "ocp-sdk[mcp]"
+```
+
+For a reproducible deployment, pin a version from the
+[changelog](https://github.com/optimizationcontextprotocol/python-sdk/blob/main/CHANGELOG.md).
+To install from source, run `pip install ".[mcp]"` in a clone of this repository.
 
 ## Build your own integration
 

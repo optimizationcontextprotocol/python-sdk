@@ -289,6 +289,9 @@ class _HttpServer(ThreadingHTTPServer):
     """
 
     allow_reuse_address = sys.platform != "win32"
+    # Connections that may wait to be accepted. The standard library's 5 is too few for requests sent at once: beyond
+    # it, macOS resets the connection and Linux makes the client wait a second or more and try again.
+    request_queue_size = 128
 
     def server_bind(self) -> None:
         if sys.platform == "win32":

@@ -117,7 +117,7 @@ TLS and quotas for a server reachable beyond loopback belong to how it is deploy
 
 **The message rules on every binding.** A request with a repeated member name, a lone surrogate or a noncharacter,
 an integer beyond 2^53-1 or a number whose double is infinite, bytes that are not UTF-8, or nesting deeper than 512
-levels (this SDK's limit, the TypeScript SDK's too) gets a `Failure` with `INVALID_REQUEST`, over HTTP and over MCP
+levels (this SDK's limit) gets a `Failure` with `INVALID_REQUEST`, over HTTP and over MCP
 alike (basic/index.mdx, "Message format"); its `solveId` is null when the request's own cannot be carried. The
 `mcp` library parses each JSON-RPC message before a tool sees it, keeping only the last of a repeated name and
 refusing some text itself, so the SDK gives it a message it can read and the MCP tools read their arguments from
@@ -334,9 +334,8 @@ violation, and the combined objective.
 ## Extensions
 
 The SDK implements Core only. Each [extension](https://preview.optimizationcontextprotocol.io/specification/draft/basic/extensions)
-ships as its own package, from its own `ext-` repository, and depends on this SDK; the SDK never imports one. A
-server lists an extension, and
-acts on it, only when it is given one:
+ships as its own package and depends on this SDK; the SDK never imports one. A
+server lists an extension, and acts on it, only when it is given one:
 
 ```python
 Server(package, offer, solver)                                   # no extensions (default)
@@ -367,10 +366,7 @@ an extension appears once: `with_extension(message, id, version, value, required
 `entry_of(message, id)` reads one, and `Client.solve_request(..., extensions={id: {version, required, value}})`
 builds a request with them.
 
-The protocol preview describes [document references](https://preview.optimizationcontextprotocol.io/extensions/document-references),
-[agent guidance](https://preview.optimizationcontextprotocol.io/extensions/agent-guidance) and
-[solve progress](https://preview.optimizationcontextprotocol.io/extensions/solve-progress).
-The Core SDK works independently of these optional extensions.
+No extension package is published yet. The SDK works without one.
 
 ## Check a result yourself
 
@@ -430,7 +426,7 @@ your own clock when you compare.
 ## Commands
 
 The package installs two commands, named for their job (run them with `uv run` inside a project that depends on
-the SDK, or after `uv tool install path/to/this/repository`):
+the SDK, or after `uv tool install ocp-sdk`):
 
 ```text
 ocp-definition check [PATH ...]                         the definition check, on a package or every one under PATH,

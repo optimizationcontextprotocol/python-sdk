@@ -314,3 +314,29 @@ def test_the_job_id_in_a_path_is_percent_decoded(base):
     status, answer = raw(base, "POST", f"/v1/solve-jobs/{encoded}/cancel")
     assert status == 200 and answer["jobId"] == job["jobId"]
     assert raw(base, "GET", "/v1/solve-jobs/%FF")[0] == 404  # not UTF-8: no such job
+
+
+def test_requests_sent_at_once_are_all_answered(base):
+    """More connections than the standard library's queue of 5: none is reset, and none waits for a retry."""
+    at_once, address = 32, urlsplit(base)
+    ready, answers = threading.Barrier(at_once), []
+
+    def call() -> None:
+        ready.wait()
+        connection = http.client.HTTPConnection(address.hostname, address.port, timeout=10)
+        try:
+            connection.request("GET", "/v1/capability")
+            answers.append(connection.getresponse().status)
+        except OSError as exc:
+            answers.append(repr(exc))
+        finally:
+            connection.close()
+
+    started = time.monotonic()
+    threads = [threading.Thread(target=call) for _ in range(at_once)]
+    for thread in threads:
+        thread.start()
+    for thread in threads:
+        thread.join()
+    assert answers == [200] * at_once
+    assert time.monotonic() - started < 1

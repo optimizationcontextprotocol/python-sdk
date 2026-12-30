@@ -1,6 +1,6 @@
 {
   "generatedBy": "scripts/sync_spec.py: node scripts/check-definitions.mjs <package>, per package; python3 scripts/packages.py check on tests/data/spec, as published and after each change in tests/part_mutations.py",
-  "commit": "40c304d3d6e6f4c1cecff5a3c7e64e83aae9a41e",
+  "commit": "2f505cc2095e37e5d2eb76680920a7f7a2f14df7",
   "packages": {
     "examples/routing_vehicles/routing.vehicles/0.3.0": {
       "ok": true,
