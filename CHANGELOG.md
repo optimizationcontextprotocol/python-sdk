@@ -3,6 +3,14 @@
 Versions of the `ocp-sdk` package. The protocol version it implements is separate, and so is the version of each
 problem definition.
 
+## Unreleased
+
+### Fixed
+
+- Long-running MCP solves could block capability lookups and requests to check or cancel jobs.
+  Direct solves now share a separate limit per event loop, sized from AnyIO's worker limit at the
+  first solve. Other operations can use additional worker threads while solves are running.
+
 ## 0.1.1 (2026-12-30)
 
 Implements protocol version `2026-12-31`, as 0.1.0 does. Messages and the Python API are unchanged.
