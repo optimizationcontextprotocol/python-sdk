@@ -44,6 +44,7 @@ import anyio
 import httpx2
 import mcp_types as types
 from anyio.from_thread import start_blocking_portal
+from anyio.lowlevel import RunVar
 from mcp import Client, MCPError, StdioServerParameters
 from mcp.client.streamable_http import streamable_http_client
 from mcp.server.lowlevel import Server as McpServer
@@ -169,6 +170,20 @@ async def _arguments(ctx: Any, params: types.CallToolRequestParams) -> dict[str,
     return found if isinstance(found, dict) else dict(params.arguments or {})
 
 
+# Direct solves can occupy workers for their full search budget. Keep AnyIO's default
+# capacity available for capability, job operations and stdio reads and writes.
+# Share the solve limit across all MCP endpoints on the same event loop.
+_solve_workers = RunVar[anyio.CapacityLimiter]("ocp_mcp_solve_workers")
+
+
+def _solve_limiter() -> anyio.CapacityLimiter:
+    limiter = _solve_workers.get(None)
+    if limiter is None:
+        limiter = anyio.CapacityLimiter(anyio.to_thread.current_default_thread_limiter().total_tokens)
+        _solve_workers.set(limiter)
+    return limiter
+
+
 def build_mcp_server(server: Server) -> McpServer:
     """A low-level MCP server whose tools call `server`."""
     limits = server.serve_on("mcp")
@@ -223,7 +238,9 @@ def build_mcp_server(server: Server) -> McpServer:
             answer = await anyio.to_thread.run_sync(extra[params.name].call, arguments)
             is_error = False
         else:
-            answer = await anyio.to_thread.run_sync(server.handle, offered[params.name][0], arguments)
+            operation = offered[params.name][0]
+            limiter = _solve_limiter() if operation == "solve" else None
+            answer = await anyio.to_thread.run_sync(server.handle, operation, arguments, limiter=limiter)
         size = len(wire.dumps(answer).encode("utf-8"))
         if size > limits.max_response_bytes:
             answer = response_too_large(server, "mcp", size, limits.max_response_bytes, answer.get("solveId"))
